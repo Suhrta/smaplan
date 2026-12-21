@@ -11,11 +11,11 @@ type AffiliateEntry = {
 const affiliateLinks: Record<string, AffiliateEntry> = {
   ahamo_30gb: {
     link: "https://px.a8.net/svt/ejp?a8mat=4B1MHQ+B5A6IA+4TIO+5ZEMP",
-    impression: "",
+    impression: "https://www18.a8.net/0.gif?a8mat=4B1MHQ+B5A6IA+4TIO+5ZEMP",
   },
   ahamo_110gb: {
     link: "https://px.a8.net/svt/ejp?a8mat=4B1MHQ+B5A6IA+4TIO+5ZEMP",
-    impression: "",
+    impression: "https://www18.a8.net/0.gif?a8mat=4B1MHQ+B5A6IA+4TIO+5ZEMP",
   },
 };
 

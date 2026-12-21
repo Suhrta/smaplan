@@ -17,10 +17,10 @@ const notoSansJP = Noto_Sans_JP({
 export const metadata: Metadata = {
   metadataBase: new URL("https://smaplan.com"),
   title: "スマートプラン｜スマホ料金・ネット回線をAIが無料診断【2026年】",
-  description: "スマホ料金もネット回線も、10問の質問に答えるだけでAIが最適プランを診断。全36プランから年間いくら節約できるかわかります。完全無料・登録不要・約1分で結果表示。",
+  description: "スマホ料金もネット回線も、10問の質問に答えるだけでAIが最適プランを診断。全34プランから年間いくら節約できるかわかります。完全無料・登録不要・約1分で結果表示。",
   openGraph: {
     title: "スマートプラン｜スマホ料金・ネット回線をAIが無料診断【2026年】",
-    description: "10問でAIが最適なスマホ・ネット回線プランを診断。全36プランから年間の節約額がわかります。",
+    description: "10問でAIが最適なスマホ・ネット回線プランを診断。全34プランから年間の節約額がわかります。",
     url: "https://smaplan.com",
     siteName: "スマートプラン",
     locale: "ja_JP",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "スマートプラン｜スマホ料金・ネット回線をAIが無料診断【2026年】",
-    description: "10問でAIが最適なスマホ・ネット回線プランを診断。全36プランから年間の節約額がわかります。",
+    description: "10問でAIが最適なスマホ・ネット回線プランを診断。全34プランから年間の節約額がわかります。",
     images: ["/og-image.png"],
   },
   verification: {

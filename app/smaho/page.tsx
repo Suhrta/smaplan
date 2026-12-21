@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, Suspense, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { getLink, isAffiliate } from '@/data/affiliateLinks';
+import { getLink, getImpression, isAffiliate } from '@/data/affiliateLinks';
 import { track } from '@/lib/analytics';
 import { SiteHeader, LogoHeader } from '@/app/components/SiteHeader';
 import { FadeIn } from '@/app/components/FadeIn';
@@ -1033,7 +1033,7 @@ function HomeInner() {
               ))}
             </div>
             <p className="mt-5 text-center text-[11px] leading-relaxed text-[#888]">
-              ※2026年4月時点の公式料金に基づく参考値です（税込・割引適用前の標準価格）。最新の料金は各事業者の公式サイトをご確認ください。実際の節約額はご利用状況により異なります。
+              ※各社の公式料金に基づく参考値です（税込・割引適用前の標準価格）。最新の料金は各事業者の公式サイトをご確認ください。実際の節約額はご利用状況により異なります。
             </p>
           </div>
         </FadeIn>
@@ -1296,8 +1296,11 @@ function HomeInner() {
                     }`}
                     style={isTop ? { background: 'linear-gradient(135deg, #4338ca, #6366f1)', minHeight: 48 } : { minHeight: 48 }}
                   >
-                    詳細を見る →
+                    詳細を見る →{isAffiliate(rec.affiliate_key) && '（PR）'}
                   </a>
+                  {getImpression(rec.affiliate_key) && (
+                    <img src={getImpression(rec.affiliate_key)!} width={1} height={1} alt="" className="pointer-events-none absolute opacity-0" />
+                  )}
                 </div>
               </div>
             );

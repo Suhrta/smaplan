@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: 'monthly' as const,
         priority: 0.7,
       })),
-    ...posts.map(p => ({
+    ...posts.filter((p, i) => posts.findIndex(q => q.slug === p.slug) === i).map(p => ({
       url: `${baseUrl}/blog/${p.slug}`,
       lastModified: new Date(p.publishedAt),
       changeFrequency: 'monthly' as const,

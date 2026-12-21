@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import posts from '@/data/blog-posts.json';
 import { SiteHeader } from '../../components/SiteHeader';
 import { Breadcrumb } from '../../components/Breadcrumb';
+import { BlogPlanBox, isKaisenPost } from '../../components/BlogPlanBox';
 
 type Post = (typeof posts)[number];
 
@@ -186,7 +187,7 @@ const BLOG_BODY_CSS = `
 }
 `;
 
-function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number) {
+function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: boolean) {
   const out: React.ReactNode[] = [];
   let h2Count = 0;
   let ctaInserted = false;
@@ -203,12 +204,12 @@ function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number) {
             borderTop: '1px dashed var(--accent-border)',
             borderBottom: '1px dashed var(--accent-border)',
           }}>
-            <Link href="/" style={{
+            <Link href={kaisen ? '/kaisen' : '/smaho'} style={{
               fontSize: 14, fontWeight: 700,
               color: 'var(--accent)',
               textDecoration: 'none',
             }}>
-              💡 あなたのスマホ代、最適ですか？→ <span style={{ textDecoration: 'underline' }}>無料で診断する</span>
+              💡 {kaisen ? 'あなたのネット回線' : 'あなたのスマホ代'}、最適ですか？→ <span style={{ textDecoration: 'underline' }}>無料で診断する</span>
             </Link>
           </div>
         );
@@ -325,6 +326,7 @@ export default async function BlogDetailPage({
     if (/carrier|ahamo|linemo|uq|ymobile|docomo|sim|mnp|family|switch|new-life/.test(s)) return 'smaho';
     return 'other';
   };
+  const kaisen = isKaisenPost(slug);
   const currentCategory = getCategory(slug);
   const others = posts.filter(p => p.slug !== slug);
   const sameCategory = others.filter(p => getCategory(p.slug) === currentCategory);
@@ -406,6 +408,11 @@ export default async function BlogDetailPage({
           }}>
             {post.description}
           </p>
+          <p style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.7, margin: '10px 0 0' }}>
+            ※本文の料金は記事公開時点のものです。最新料金は
+            <a href="#latest-prices" style={{ color: 'var(--accent)' }}>記事末尾の料金表</a>
+            をご確認ください。
+          </p>
         </header>
 
         {showToc && (
@@ -443,9 +450,11 @@ export default async function BlogDetailPage({
         )}
 
         <div className="sp-blog-body">
-          {renderBlocksWithMidCta(blocks, midCtaH2Index)}
+          {renderBlocksWithMidCta(blocks, midCtaH2Index, kaisen)}
         </div>
       </article>
+
+      <BlogPlanBox slug={slug} title={post.title} content={post.content} />
 
       <aside style={{
         marginTop: 40,
@@ -460,10 +469,10 @@ export default async function BlogDetailPage({
           自分にぴったりのプランは？
         </div>
         <div style={{ fontSize: 18, fontWeight: 800, lineHeight: 1.5, marginBottom: 16 }}>
-          AIがあなたに最適な<br />スマホプランを無料で診断します
+          AIがあなたに最適な<br />{kaisen ? 'ネット回線' : 'スマホプラン'}を無料で診断します
         </div>
         <Link
-          href="/"
+          href={kaisen ? '/kaisen' : '/smaho'}
           style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             padding: '14px 28px', minHeight: 52,

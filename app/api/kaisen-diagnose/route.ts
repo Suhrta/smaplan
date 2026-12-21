@@ -1,7 +1,11 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { NextRequest, NextResponse } from 'next/server';
-import plans from '@/data/kaisen-plans.json';
+import allPlans from '@/data/kaisen-plans.json';
 import { checkRateLimit } from '@/lib/rateLimit';
+import { salesSuspendedNote } from '@/app/components/VerifiedNote';
+
+// 新規受付を停止中のプランは提案対象から外す
+const plans = allPlans.filter(p => !salesSuspendedNote(p));
 
 const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -61,10 +65,10 @@ const SYSTEM_PROMPT = `あなたはインターネット回線の専門家「回
   - ドコモ → ドコモ光、ドコモ home 5G
   - au → auひかり、ビッグローブ光、So-net光、WiMAX
   - ソフトバンク → ソフトバンク光、NURO光、ソフトバンクエアー
-  - 楽天 → 楽天ひかり、楽天モバイルポケットWiFi
+  - 楽天 → 楽天ひかり（データベースにある場合のみ。ない場合はセット割なしでも安い回線）
   - 格安SIM → セット割なしでも安いGMOとくとくBB光、おてがる光
 - Q8の予算:
-  - 3,000円以下 → NURO光マンション、おてがる光マンション、楽天ポケットWiFi
+  - 3,000円以下 → NURO光マンション、おてがる光マンション（予算内のプランがない場合は最も近いものを提案し、adviceで説明）
   - 3,000-5,000円 → 光回線マンションプラン、ホームルーター
   - 5,000円以上 → 光回線戸建てプラン含め全選択肢
 - Q9の工事可否:

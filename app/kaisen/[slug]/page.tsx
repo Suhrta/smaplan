@@ -3,13 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import plans from '@/data/kaisen-plans.json';
 import contents from '@/data/kaisen-contents.json';
-import { getKaisenLink, getKaisenImpression, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
+import { getKaisenLink, getKaisenImpression, getKaisenCta, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
 import { SiteHeader } from '../../components/SiteHeader';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { TrackedLink } from '../../components/TrackedLink';
-import { VerifiedNote, PriceChangeNote } from '../../components/VerifiedNote';
+import { VerifiedNote, PriceChangeNote, salesSuspendedNote, type PriceChange } from '../../components/VerifiedNote';
 
-type Plan = (typeof plans)[number];
+type Plan = (typeof plans)[number] & { price_change?: PriceChange };
 type Content = {
   merits: string[];
   demerits: string[];
@@ -87,6 +87,8 @@ export default async function KaisenDetailPage({
   const related = plans.filter(p => p.type === plan.type && p.id !== plan.id && targetPlans.includes(p.id)).slice(0, 6);
   const affiliateHref = getKaisenLink(plan.id);
   const impressionSrc = getKaisenImpression(plan.id);
+  const cta = getKaisenCta(plan.id);
+  const suspended = salesSuspendedNote(plan);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -104,7 +106,7 @@ export default async function KaisenDetailPage({
         '@type': 'Offer',
         priceCurrency: 'JPY',
         price: plan.monthly_cost_mansion,
-        availability: 'https://schema.org/InStock',
+        availability: suspended ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
         url: `https://smaplan.com/kaisen/${plan.id}`,
       },
     },
@@ -168,8 +170,19 @@ export default async function KaisenDetailPage({
             </div>
           </div>
         </div>
+        {plan.price_note && (
+          <p style={{ fontSize: 12, lineHeight: 1.7, color: 'var(--text-sub)', margin: '0 0 8px' }}>※{plan.price_note}</p>
+        )}
         <VerifiedNote verifiedAt={plan.verified_at} sourceUrl={plan.source_url} />
         <PriceChangeNote change={plan.price_change} />
+        {suspended && (
+          <p style={{
+            fontSize: 13, lineHeight: 1.7, color: '#92400e', background: '#fffbeb',
+            border: '1px solid #fde68a', borderRadius: 8, padding: '8px 12px', margin: '0 0 12px',
+          }}>
+            ⚠ {suspended}
+          </p>
+        )}
 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
           <span style={{
@@ -210,7 +223,7 @@ export default async function KaisenDetailPage({
             borderRadius: 8, marginBottom: 12,
             fontSize: 13, color: '#92400e', fontWeight: 600,
           }}>
-            🎁 キャッシュバック特典あり — 詳細は公式サイトへ
+            🎁 キャッシュバック特典あり — 詳細は申込先のページでご確認ください
           </div>
         )}
 
@@ -248,7 +261,7 @@ export default async function KaisenDetailPage({
                 fontSize: 13, fontWeight: 800,
                 marginTop: 1,
               }}>&#x2713;</span>
-              <span style={{ flex: 1 }}>{m}</span>
+              <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{m}</span>
             </li>
           ))}
         </ul>
@@ -283,7 +296,7 @@ export default async function KaisenDetailPage({
                 fontSize: 13, fontWeight: 800,
                 marginTop: 1,
               }}>!</span>
-              <span style={{ flex: 1 }}>{d}</span>
+              <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{d}</span>
             </li>
           ))}
         </ul>
@@ -343,8 +356,11 @@ export default async function KaisenDetailPage({
             fontSize: 15, fontWeight: 700,
           }}
         >
-          公式サイトで詳細を見る →
+          {cta.label} →{isKaisenAffiliate(plan.id) && '（PR）'}
         </TrackedLink>
+        {cta.note && (
+          <p style={{ fontSize: 12, lineHeight: 1.7, color: 'var(--text-muted)', margin: 0 }}>{cta.note}</p>
+        )}
         {impressionSrc && (
           <img src={impressionSrc} width={1} height={1} alt="" style={{ position: 'absolute', opacity: 0, pointerEvents: 'none' }} />
         )}

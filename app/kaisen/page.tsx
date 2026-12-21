@@ -3,12 +3,19 @@
 import { useState, useEffect, useRef, Suspense, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { getKaisenLink, getKaisenImpression, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
+import { getKaisenLink, getKaisenImpression, getKaisenCta, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
 import { track } from '@/lib/analytics';
 import { VerifiedNote, oldestVerifiedAt } from '@/app/components/VerifiedNote';
 import kaisenPlansData from '@/data/kaisen-plans.json';
 import { SiteHeader, LogoHeader } from '@/app/components/SiteHeader';
 import { FadeIn } from '@/app/components/FadeIn';
+
+const kaisenPlan = (id: string) => kaisenPlansData.find(p => p.id === id)!;
+const yen = (n: number) => n.toLocaleString('ja-JP');
+const PLAN_COUNT = kaisenPlansData.length;
+const DOCOMO_HIKARI = kaisenPlan('docomo_hikari');
+const GMO_HIKARI = kaisenPlan('gmobb_hikari');
+const OTEGARU_HIKARI = kaisenPlan('otegaru_hikari');
 
 function useCountUp(target: number, active: boolean, duration = 800) {
   const [value, setValue] = useState(0);
@@ -458,7 +465,7 @@ function KaisenPhoneMockup() {
             <div className={`mock-step mock-step-5 ${panelBase}`}>
               <div className="mb-2.5 rounded-xl px-3.5 py-[11px] text-white" style={{ background: 'linear-gradient(135deg, #4338ca 0%, #6366f1 100%)' }}>
                 <div className="text-[10px] font-bold opacity-85">乗り換えで</div>
-                <div className="mt-0.5 text-xl font-black leading-[1.1]">年間 36,000円</div>
+                <div className="mt-0.5 text-xl font-black leading-[1.1]">年間 {yen((DOCOMO_HIKARI.monthly_cost_house - GMO_HIKARI.monthly_cost_house) * 12)}円</div>
                 <div className="text-[11px] font-extrabold">おトク！</div>
               </div>
               <div className="mb-1.5 text-[10px] font-bold text-[#475569]">あなたに最適な回線</div>
@@ -467,25 +474,25 @@ function KaisenPhoneMockup() {
                 <div className="flex items-baseline justify-between">
                   <div className="text-[13px] font-black text-[#0F172A]">GMOとくとくBB光</div>
                   <div className="flex items-baseline gap-px">
-                    <span className="text-lg font-black leading-none text-[#4338ca]">4,818</span>
+                    <span className="text-lg font-black leading-none text-[#4338ca]">{yen(GMO_HIKARI.monthly_cost_house)}</span>
                     <span className="text-[9px] font-extrabold text-[#4338ca]">円/月</span>
                   </div>
                 </div>
               </div>
               <div className="mb-1 flex items-baseline justify-between rounded-[10px] border border-[#E2E8F0] bg-white px-3 py-[7px]">
-                <div className="text-[11px] font-bold text-[#0F172A]">2位 ドコモ光</div>
-                <div className="text-xs font-extrabold text-[#475569]">5,720<span className="text-[8px] font-bold">円</span></div>
+                <div className="text-[11px] font-bold text-[#0F172A]">2位 ビッグローブ光</div>
+                <div className="text-xs font-extrabold text-[#475569]">{yen(kaisenPlan('biglobe_hikari').monthly_cost_house)}<span className="text-[8px] font-bold">円</span></div>
               </div>
               <div className="flex items-baseline justify-between rounded-[10px] border border-[#E2E8F0] bg-white px-3 py-[7px]">
-                <div className="text-[11px] font-bold text-[#0F172A]">3位 NURO光</div>
-                <div className="text-xs font-extrabold text-[#475569]">5,200<span className="text-[8px] font-bold">円</span></div>
+                <div className="text-[11px] font-bold text-[#0F172A]">3位 ドコモ光</div>
+                <div className="text-xs font-extrabold text-[#475569]">{yen(DOCOMO_HIKARI.monthly_cost_house)}<span className="text-[8px] font-bold">円</span></div>
               </div>
             </div>
           </div>
           <div className="relative z-[1] mt-2.5 flex items-center justify-around border-t border-[#E2E8F0] pt-[9px] text-[10px] font-bold tracking-[0.02em] text-[#64748B]">
             <span className="flex items-center gap-1">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>
-              全16プラン
+              全{PLAN_COUNT}プラン
             </span>
             <span className="text-[#CBD5E1]">|</span>
             <span className="flex items-center gap-1">
@@ -779,7 +786,7 @@ function KaisenPageInner() {
       { name: 'ソフトバンクエアー', bg: '#E60012' },
       { name: 'WiMAX', bg: '#EB5505' },
       { name: 'WiMAX モバイル', bg: '#EB5505' },
-      { name: '楽天ポケットWiFi', bg: '#BF0000' },
+      { name: 'eo光', bg: '#E66A00' },
     ];
 
     return (
@@ -826,7 +833,7 @@ function KaisenPageInner() {
                 </FadeIn>
                 <FadeIn delayMs={160}>
                   <p className="mb-9 text-base leading-[1.8] text-white/70">
-                    10問答えるだけで、全16プランから<br />
+                    10問答えるだけで、全{PLAN_COUNT}プランから<br />
                     あなたにぴったりの1つを提案します。
                   </p>
                 </FadeIn>
@@ -863,7 +870,7 @@ function KaisenPageInner() {
             <div className="grid gap-5 md:grid-cols-3 md:gap-8">
               {[
                 { num: '01', title: '質問に答える', desc: '住居タイプや用途など、10問に答えるだけ', icon: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> },
-                { num: '02', title: '回線を比較', desc: '光回線からモバイルWiFiまで全16プランを自動で選定', icon: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg> },
+                { num: '02', title: '回線を比較', desc: `光回線からモバイルWiFiまで全${PLAN_COUNT}プランを自動で選定`, icon: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg> },
                 { num: '03', title: '節約額がわかる', desc: 'スマホ割やキャッシュバック込みで具体的に表示', icon: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12"/><path d="M15.5 9.5c-.3-1-1.5-1.5-3.5-1.5s-3.1.8-3.1 2c0 2.4 6.1 1.2 6.1 4 0 1.3-1.5 2-3.5 2s-3.2-.5-3.5-1.5"/></svg> },
               ].map((s) => (
                 <div
@@ -890,22 +897,22 @@ function KaisenPageInner() {
             <div className="flex flex-col gap-6">
               {[
                 {
-                  beforeName: '大手光回線（戸建て）', beforeCost: 6500,
-                  afterName: 'GMOとくとくBB光', afterCost: 4818,
+                  beforeName: 'ドコモ光（戸建て）', beforeCost: DOCOMO_HIKARI.monthly_cost_house,
+                  afterName: 'GMOとくとくBB光', afterCost: GMO_HIKARI.monthly_cost_house,
                   detail: '戸建て・1Gbps',
                   detailComment: '速度そのまま、基本料が安い',
                 },
                 {
-                  beforeName: 'ホームルーター', beforeCost: 5368,
-                  afterName: 'ドコモ home 5G', afterCost: 4950,
+                  beforeName: 'ソフトバンクエアー', beforeCost: kaisenPlan('softbank_air').monthly_cost_house,
+                  afterName: 'ドコモ home 5G', afterCost: kaisenPlan('docomo_home5g').monthly_cost_house,
                   detail: '工事不要・5G対応',
                   detailComment: 'ドコモスマホ割で実質さらに安く',
                 },
                 {
-                  beforeName: '光回線（マンション）', beforeCost: 5000,
-                  afterName: 'NURO光 for マンション', afterCost: 2090,
-                  detail: '下り最大2Gbps',
-                  detailComment: '速度も上がって月額は半額以下',
+                  beforeName: 'ドコモ光（マンション）', beforeCost: DOCOMO_HIKARI.monthly_cost_mansion,
+                  afterName: 'おてがる光（マンション）', afterCost: OTEGARU_HIKARI.monthly_cost_mansion,
+                  detail: 'マンション・1Gbps',
+                  detailComment: '契約期間・違約金なし',
                 },
               ].map((ex, i) => {
                 const saving = (ex.beforeCost - ex.afterCost) * 12;
@@ -913,7 +920,7 @@ function KaisenPageInner() {
               })}
             </div>
             <p className="mt-5 text-center text-[11px] leading-relaxed text-[#888]">
-              ※2026年4月時点の公式料金に基づく参考値です（税込・割引適用前の標準価格）。最新の料金は各事業者の公式サイトをご確認ください。実際の節約額はご利用状況により異なります。
+              ※各社の公式料金に基づく参考値です（税込・割引適用前の標準価格）。最新の料金は各事業者の公式サイトをご確認ください。実際の節約額はご利用状況により異なります。
             </p>
           </div>
         </FadeIn>
@@ -931,7 +938,7 @@ function KaisenPageInner() {
             <GradientCTA onClick={startDiagnose} variant="light">回線診断スタート</GradientCTA>
             <div className="mt-7 flex flex-wrap justify-center gap-6 text-[13px] font-medium text-white/45">
               <span>登録不要</span>
-              <span>全16プラン対応</span>
+              <span>全{PLAN_COUNT}プラン対応</span>
               <span>結果はその場で表示</span>
             </div>
           </div>
@@ -1028,7 +1035,7 @@ function KaisenPageInner() {
             </div>
             <div className="rounded-xl border border-[#e8e8e8] bg-white p-4">
               <div className="mb-1 text-[11px] text-[#888]">比較回線数</div>
-              <div className="text-lg font-bold text-[#111]">全16プラン</div>
+              <div className="text-lg font-bold text-[#111]">全{PLAN_COUNT}プラン</div>
             </div>
           </div>
 
@@ -1140,8 +1147,11 @@ function KaisenPageInner() {
                       }`}
                       style={isTop ? { background: 'linear-gradient(135deg, #4338ca, #6366f1)', minHeight: 48 } : { minHeight: 48 }}
                     >
-                      公式サイトへ →
+                      {getKaisenCta(rec.affiliate_key).label} →{isKaisenAffiliate(rec.affiliate_key) && '（PR）'}
                     </a>
+                    {getKaisenCta(rec.affiliate_key).note && (
+                      <p className="mt-2 text-[11px] leading-relaxed text-[#888]">{getKaisenCta(rec.affiliate_key).note}</p>
+                    )}
                     {rec.affiliate_key && getKaisenImpression(rec.affiliate_key) && (
                       <img src={getKaisenImpression(rec.affiliate_key)!} width={1} height={1} alt="" className="pointer-events-none absolute opacity-0" />
                     )}

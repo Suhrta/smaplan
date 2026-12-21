@@ -52,7 +52,8 @@ const collectionJsonLd = {
 };
 
 export default function BlogIndexPage() {
-  const sorted = [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  // 重複スラッグは先頭の記事だけが表示されるため、一覧も揃える
+  const sorted = posts.filter((p, i) => posts.findIndex(q => q.slug === p.slug) === i).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return (
     <>
       <SiteHeader />

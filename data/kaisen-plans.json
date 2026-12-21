@@ -24,8 +24,8 @@
     "type": "hikari",
     "name": "ソフトバンク光",
     "provider_parent": "ソフトバンク",
-    "monthly_cost_house": 5720,
-    "monthly_cost_mansion": 4180,
+    "monthly_cost_house": 6050,
+    "monthly_cost_mansion": 4510,
     "max_speed": "1Gbps",
     "typical_speed": "200〜300Mbps",
     "construction_required": true,
@@ -37,13 +37,7 @@
     "target": "ソフトバンク・ワイモバイルユーザー",
     "notes": "IPv6高速ハイブリッド対応。光BBユニットレンタル推奨",
     "source_url": "https://www.softbank.jp/internet/sbhikari/",
-    "verified_at": "2026-10-14",
-    "price_change": {
-      "date": "2026-12-01",
-      "monthly_cost_house": 6050,
-      "monthly_cost_mansion": 4510,
-      "note": "2026年12月1日から月額330円の値上げが予定されています（契約中の方は12月以降の契約期間満了月の翌月から）"
-    }
+    "verified_at": "2026-12-22"
   },
   {
     "id": "au_hikari",
@@ -72,6 +66,7 @@
     "provider_parent": "ソニーネットワークコミュニケーションズ",
     "monthly_cost_house": 3980,
     "monthly_cost_mansion": 2980,
+    "price_note": "2年割適用時（24か月目まで）の料金です。通常料金は戸建て6,050円・マンション5,720円",
     "max_speed": "2.5Gbps",
     "typical_speed": "400〜600Mbps",
     "construction_required": true,
@@ -81,9 +76,9 @@
     "contract_period": "3年（自動更新）",
     "features": ["下り最大2.5Gbps", "ルーター・セキュリティ込み", "工事が2回必要"],
     "target": "速度最重視、ゲーマー、テレワーク",
-    "notes": "提供エリア限定。工事に1〜3ヶ月かかる場合あり。料金は2年割適用時で、別途ホームゲートウェイ料金550円/月が必要",
+    "notes": "提供エリア限定。工事に1〜3ヶ月かかる場合あり。料金は2年割適用時（開通月〜24か月目）。通常料金は戸建て6,050円・マンション5,720円で、25か月目以降はホームゲートウェイ料金550円/月が別途発生",
     "source_url": "https://www.nuro.jp/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "rakuten_hikari",
@@ -103,7 +98,11 @@
     "target": "楽天モバイルユーザー、楽天経済圏",
     "notes": "IPv6（クロスパス）対応で速度改善",
     "source_url": "https://network.mobile.rakuten.co.jp/hikari/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22",
+    "sales_suspended": {
+      "until": "2027-01-15",
+      "note": "現在、新規申し込みの受付を停止中です（公式発表では2027年1月中旬に再開予定）"
+    }
   },
   {
     "id": "gmobb_hikari",
@@ -143,7 +142,7 @@
     "target": "au・UQユーザーでauひかりエリア外",
     "notes": "auひかりが使えないエリアの代替として有力",
     "source_url": "https://join.biglobe.ne.jp/ftth/hikari/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "otegaru_hikari",
@@ -163,7 +162,7 @@
     "target": "とにかく安さ重視、格安SIMユーザー",
     "notes": "セット割なしだが基本料金が最安級。シンプルに安い",
     "source_url": "https://otegal.jp/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "sonet_hikari",
@@ -203,33 +202,27 @@
     "target": "工事できない物件、すぐ使いたい、ドコモユーザー",
     "notes": "3日間で大量通信すると制限の場合あり。登録住所でのみ利用可",
     "source_url": "https://www.docomo.ne.jp/home_5g/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "softbank_air",
     "type": "home_router",
     "name": "ソフトバンクエアー",
     "provider_parent": "ソフトバンク",
-    "monthly_cost_house": 5368,
-    "monthly_cost_mansion": 5368,
+    "monthly_cost_house": 5698,
+    "monthly_cost_mansion": 5698,
     "max_speed": "2.1Gbps（5G）",
     "typical_speed": "50〜150Mbps",
     "construction_required": false,
     "smartphone_discount": ["ソフトバンク", "ワイモバイル"],
     "smartphone_discount_amount": "最大1,650円/月割引（Y!mobileの場合）",
     "cashback": "キャッシュバックあり",
-    "contract_period": "契約期間なし（端末は36回払い）",
+    "contract_period": "契約期間なし（端末は分割払い）",
     "features": ["工事不要・コンセントに挿すだけ", "データ量無制限", "他社違約金負担あり"],
     "target": "工事NGの物件、ソフトバンク・ワイモバイルユーザー",
     "notes": "夜間の混雑時に速度低下しやすい。オンラインゲームには不向き",
     "source_url": "https://www.softbank.jp/internet/air/",
-    "verified_at": "2026-10-14",
-    "price_change": {
-      "date": "2026-12-01",
-      "monthly_cost_house": 5698,
-      "monthly_cost_mansion": 5698,
-      "note": "2026年12月1日から月額330円の値上げが予定されています"
-    }
+    "verified_at": "2026-12-22"
   },
   {
     "id": "wimax_home",
@@ -249,7 +242,7 @@
     "target": "工事NGでau・UQユーザー",
     "notes": "3日間15GB制限は撤廃済み。ただし混雑時は制限あり。WiMAX +5G割で13ヶ月間4,598円/月",
     "source_url": "https://www.uqwimax.jp/wimax/plan/gigahodai_plus2/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "wimax_mobile",
@@ -269,7 +262,7 @@
     "target": "外出先でもネットを使いたい、工事不要",
     "notes": "自宅＋外出先で1台でまかなえる。バッテリー持ち約9時間。WiMAX +5G割で13ヶ月間4,598円/月",
     "source_url": "https://www.uqwimax.jp/wimax/plan/gigahodai_plus2/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "eo_hikari",

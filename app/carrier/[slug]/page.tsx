@@ -203,7 +203,7 @@ export default async function CarrierDetailPage({
                 fontSize: 13, fontWeight: 800,
                 marginTop: 1,
               }}>✓</span>
-              <span style={{ flex: 1 }}>{m}</span>
+              <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{m}</span>
             </li>
           ))}
         </ul>
@@ -238,7 +238,7 @@ export default async function CarrierDetailPage({
                 fontSize: 13, fontWeight: 800,
                 marginTop: 1,
               }}>!</span>
-              <span style={{ flex: 1 }}>{d}</span>
+              <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{d}</span>
             </li>
           ))}
         </ul>

@@ -40,12 +40,20 @@ export function VerifiedNote({
   );
 }
 
-type PriceChange = {
+export type PriceChange = {
   date: string;
   monthly_cost_house: number;
   monthly_cost_mansion: number;
   note: string;
 };
+
+export type SalesSuspended = { until: string; note: string };
+
+// 新規受付停止中の注記（kaisen-plans.json の sales_suspended）。
+// 再開したかは自動では分からないので、until を過ぎても公式で確認してデータを消すまで表示を続ける
+export function salesSuspendedNote(plan: object): string | null {
+  return (plan as { sales_suspended?: SalesSuspended }).sales_suspended?.note ?? null;
+}
 
 // 予定されている料金改定の注記（kaisen-plans.json の price_change）。改定日を過ぎたら料金データ側を更新して price_change を消す
 export function PriceChangeNote({ change }: { change?: PriceChange | null }) {
