@@ -17,7 +17,7 @@
     "target": "ドコモスマホユーザー、安定回線重視",
     "notes": "プロバイダによって速度差あり。GMOとくとくBBがおすすめ",
     "source_url": "https://www.docomo.ne.jp/hikari/charge/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "softbank_hikari",
@@ -57,7 +57,8 @@
     "target": "au・UQユーザー、速度重視",
     "notes": "提供エリアが限定的（関西・東海の戸建ては非対応）。戸建て1ギガ（ずっとギガ得プラン）は1年目6,380円・2年目6,270円・3年目以降6,160円。マンションはタイプV（16契約以上）の料金",
     "source_url": "https://www.au.com/internet/auhikari_1g/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22",
+    "price_change": { "date": "2027-01-01", "monthly_cost_house": 6710, "monthly_cost_mansion": 4510, "note": "2027年1月に料金が改定されます" }
   },
   {
     "id": "nuro_hikari",
@@ -122,7 +123,7 @@
     "target": "格安SIMユーザー、コスパ重視",
     "notes": "セット割がない分、基本料金が安い。どのスマホでもOK",
     "source_url": "https://gmobb.jp/lp/gmohikari/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "biglobe_hikari",
@@ -182,7 +183,7 @@
     "target": "au・UQユーザー、コスパと速度のバランス重視",
     "notes": "利用開始月と1〜11ヶ月目は3,980円/月（戸建て・マンション共通）。2年目以降は通常料金",
     "source_url": "https://www.so-net.ne.jp/access/hikari/",
-    "verified_at": "2026-10-14"
+    "verified_at": "2026-12-22"
   },
   {
     "id": "docomo_home5g",

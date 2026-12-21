@@ -49,6 +49,10 @@
 
 * { box-sizing: border-box; }
 
+/* Safari など word-break: auto-phrase 未対応のブラウザで、見出しの最後が1〜2文字だけ折り返すのを防ぐ */
+h1, h2, h3, summary { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
 html {
   scroll-behavior: smooth;
 }

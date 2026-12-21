@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useState, useEffect, useRef } from 'react';
+import { takeDiagnoseFrom } from '../components/DiagnoseLink';
 import Link from 'next/link';
 import { getKaisenLink, getKaisenImpression, getKaisenCta, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
 import { track } from '@/lib/analytics';
@@ -224,14 +224,6 @@ const KAISEN_FAQ_JSON_LD = {
 const KAISEN_STORAGE_KEY = 'kaisen_diagnose_progress';
 
 export default function KaisenPage() {
-  return (
-    <Suspense>
-      <KaisenPageInner />
-    </Suspense>
-  );
-}
-
-function KaisenPageInner() {
   const [view, setView] = useState<View>('landing');
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -240,7 +232,6 @@ function KaisenPageInner() {
   const [result, setResult] = useState<DiagnoseResult | null>(null);
   const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [prefectureFilter, setPrefectureFilter] = useState('');
-  const searchParams = useSearchParams();
   const restoredRef = useRef(false);
 
   useEffect(() => {
@@ -250,7 +241,8 @@ function KaisenPageInner() {
   useEffect(() => {
     if (restoredRef.current) return;
     restoredRef.current = true;
-    const encoded = searchParams.get('a');
+    // useSearchParams を使うと本文が最初のHTMLに含まれなくなるため、ここで直接読む
+    const encoded = new URLSearchParams(window.location.search).get('a');
     if (encoded) {
       try {
         const decoded = JSON.parse(atob(encoded)) as Answers;
@@ -271,7 +263,7 @@ function KaisenPageInner() {
         }
       }
     } catch { /* ignore */ }
-  }, [searchParams]);
+  }, []);
 
   useEffect(() => {
     if (view === 'diagnose') {
@@ -294,7 +286,7 @@ function KaisenPageInner() {
   }, [view, step]);
 
   function startDiagnose() {
-    track('kaisen_diagnose_start');
+    track('kaisen_diagnose_start', { from: takeDiagnoseFrom() });
     maxStepRef.current = -1;
     setView('diagnose');
     setStep(0);
@@ -427,7 +419,7 @@ function KaisenPageInner() {
     return (
       <DiagnoseLanding
         kind="kaisen"
-        title={<>家のネット、<br />10問で見直す。</>}
+        titleLines={['家のネット、', '10問で', '見直す。']}
         examples={[
           {
             before: DOCOMO_HIKARI.name, beforeCost: DOCOMO_HIKARI.monthly_cost_house,

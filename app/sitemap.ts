@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ...posts.filter((p, i) => posts.findIndex(q => q.slug === p.slug) === i).map(p => ({
       url: `${baseUrl}/blog/${p.slug}`,
-      lastModified: new Date(p.publishedAt),
+      lastModified: new Date((p as { updatedAt?: string }).updatedAt ?? p.publishedAt),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

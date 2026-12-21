@@ -286,7 +286,7 @@ export default async function CarrierDetailPage({
         <TrackedLink
           href={affiliateHref}
           target="_blank"
-          rel="nofollow noopener sponsored"
+          rel={affiliate ? 'nofollow noopener sponsored' : 'noopener'}
           event="outbound_cta_click"
           params={{ plan_id: plan.id, page_type: 'carrier_detail', is_affiliate: affiliate }}
           style={{
@@ -298,7 +298,7 @@ export default async function CarrierDetailPage({
             fontSize: 15, fontWeight: 700,
           }}
         >
-          公式サイトで詳細を見る →
+          公式サイトで詳細を見る →{affiliate && '（PR）'}
         </TrackedLink>
         {impressionSrc && (
           <img src={impressionSrc} width={1} height={1} alt="" style={{ position: 'absolute', opacity: 0, pointerEvents: 'none' }} />

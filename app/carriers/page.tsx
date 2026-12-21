@@ -194,23 +194,21 @@ export default function CarriersIndexPage() {
                     >
                       メリット・デメリット
                     </Link>
-                    {/* ASP 提携済みのプランだけ外部 CTA を出す（affiliateLinks.ts に追加すると自動で表示） */}
-                    {affiliate && (
-                      <TrackedLink
-                        href={getLink(p.affiliate_key)}
-                        target="_blank"
-                        rel="nofollow noopener sponsored"
-                        event="outbound_cta_click"
-                        params={{ plan_id: p.id, page_type: 'carriers', is_affiliate: true }}
-                        style={{
-                          flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                          minHeight: 40, borderRadius: 8, background: 'var(--accent)',
-                          fontSize: 13, fontWeight: 700, textDecoration: 'none', color: '#fff',
-                        }}
-                      >
-                        公式サイトへ →
-                      </TrackedLink>
-                    )}
+                  {/* ボタンは全プラン同じ見た目で出し、広告リンクだけ（PR）を付ける */}
+                    <TrackedLink
+                      href={getLink(p.affiliate_key)}
+                      target="_blank"
+                      rel={affiliate ? 'nofollow noopener sponsored' : 'noopener'}
+                      event="outbound_cta_click"
+                      params={{ plan_id: p.id, page_type: 'carriers', is_affiliate: affiliate }}
+                      style={{
+                        flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                        minHeight: 40, borderRadius: 8, background: 'var(--accent)',
+                        fontSize: 13, fontWeight: 700, textDecoration: 'none', color: '#fff',
+                      }}
+                    >
+                      公式サイトへ →{affiliate && '（PR）'}
+                    </TrackedLink>
                   </div>
                   {impressionSrc && (
                     <img src={impressionSrc} width={1} height={1} alt="" style={{ position: 'absolute', opacity: 0, pointerEvents: 'none' }} />

@@ -1,6 +1,7 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; max-width: 1040px; margin: 0 auto; padding: 48px 20px 52px; }
-.hero h1 { margin: 0; font-size: clamp(38px, 6.4vw, 72px); font-weight: 800; line-height: 1.25; letter-spacing: -0.04em; }
+.hero h1 { margin: 0; white-space: nowrap; font-size: clamp(38px, 6.4vw, 72px); font-weight: 800; line-height: 1.25; letter-spacing: -0.04em; }
 .hero p { margin: 12px 0 0; font-size: 14px; }
+.spBreak { display: none; }
 .art { display: block; width: 100%; height: auto; }
 .start { width: 100%; max-width: 380px; margin-top: 32px; cursor: pointer; }
 .again { width: 100%; margin-top: 24px; background: var(--shu); border-color: var(--shu); color: #fff; cursor: pointer; }
@@ -18,16 +19,46 @@
 .targets { margin: 16px 0 0; font-size: 15px; line-height: 2; }
 .targets a { color: var(--shu); font-weight: 700; }
 
+/* 4.4秒の動きを3回くり返し、最後の状態で止まる */
 @media (prefers-reduced-motion: no-preference) {
-  .tick { transform-box: fill-box; transform-origin: center; animation: tick .4s cubic-bezier(.3, 1.8, .5, 1) backwards; }
+  .art :is(.tick1, .tick2, .tick3, .card1, .card2, .card3, .result, .arrow, .light, .wave1, .wave2, .wave3, .badge) {
+    transform-box: fill-box; transform-origin: center;
+    animation-duration: 4.4s; animation-delay: .4s; animation-iteration-count: 3; animation-fill-mode: both; animation-timing-function: ease-out;
+  }
+  .art .tick1 { animation-name: tick1; }
+  .art .tick2 { animation-name: tick2; }
+  .art .tick3 { animation-name: tick3; }
+  .art .card1 { animation-name: card1; }
+  .art .card2 { animation-name: card2; }
+  .art .card3 { animation-name: card3; }
+  .art .result { animation-name: result; }
+  .art .arrow { animation-name: arrow; }
+  .art .light { animation-name: light; }
+  .art .wave1 { animation-name: wave1; }
+  .art .wave2 { animation-name: wave2; }
+  .art .wave3 { animation-name: wave3; }
+  .art .badge { animation-name: badge; }
 }
-@keyframes tick { from { opacity: 0; transform: scale(.4); } }
+@keyframes tick1 { 0%, 8% { opacity: 0; transform: scale(.2); } 13% { opacity: 1; transform: scale(1.35); } 18%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes tick2 { 0%, 22% { opacity: 0; transform: scale(.2); } 27% { opacity: 1; transform: scale(1.35); } 32%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes tick3 { 0%, 36% { opacity: 0; transform: scale(.2); } 41% { opacity: 1; transform: scale(1.35); } 46%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes card1 { 0%, 7% { transform: scale(1); } 11% { transform: scale(.93); } 17%, 100% { transform: scale(1); } }
+@keyframes card2 { 0%, 21% { transform: scale(1); } 25% { transform: scale(.93); } 31%, 100% { transform: scale(1); } }
+@keyframes card3 { 0%, 35% { transform: scale(1); } 39% { transform: scale(.93); } 45%, 100% { transform: scale(1); } }
+@keyframes result { 0%, 52% { transform: translateY(112px); } 60% { transform: translateY(-8px); } 65%, 100% { transform: translateY(0); } }
+@keyframes arrow { 0%, 62% { transform: translateY(-14px); } 68% { transform: translateY(7px); } 74% { transform: translateY(-8px); } 80% { transform: translateY(5px); } 86%, 100% { transform: translateY(0); } }
+@keyframes wave1 { 0%, 4% { opacity: .15; } 9% { opacity: 1; } 15% { opacity: .15; } 21% { opacity: 1; } 27% { opacity: .15; } 33%, 100% { opacity: 1; } }
+@keyframes wave2 { 0%, 36% { opacity: 0; transform: scale(.6); } 43%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes wave3 { 0%, 45% { opacity: 0; transform: scale(.6); } 52%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes light { 0%, 54% { opacity: .12; } 58%, 100% { opacity: 1; } }
+@keyframes badge { 0%, 62% { opacity: 0; transform: scale(.2); } 69% { opacity: 1; transform: scale(1.25); } 75%, 100% { opacity: 1; transform: scale(1); } }
 
 @media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; padding: 36px 20px 40px; }
+  .hero { grid-template-columns: minmax(0, 1fr) 34vw; gap: 12px; padding: 36px 20px 40px; }
   .hero > div { display: contents; }
-  .hero h1 { grid-column: 1; font-size: clamp(32px, 9.4vw, 40px); }
+  .hero h1 { grid-column: 1; font-size: min(calc((66vw - 52px) / 5.9), 60px); }
   .art { grid-column: 2; grid-row: 1; }
+  .spBreak { display: inline; }
   .start { grid-column: 1 / -1; max-width: none; margin-top: 16px; }
   .hero p { grid-column: 1 / -1; margin: 0; text-align: center; }
   .cards { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }

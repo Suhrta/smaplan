@@ -8,6 +8,8 @@ import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { BlogPlanBox, isKaisenPost } from '../../components/BlogPlanBox';
+import { DiagnoseLink } from '../../components/DiagnoseLink';
+import { WifiTriage, hasTriage } from '../../components/WifiTriage';
 
 type Post = (typeof posts)[number];
 
@@ -188,7 +190,7 @@ const BLOG_BODY_CSS = `
 }
 `;
 
-function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: boolean) {
+function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: boolean, slug: string) {
   const out: React.ReactNode[] = [];
   let h2Count = 0;
   let ctaInserted = false;
@@ -205,13 +207,13 @@ function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: 
             borderTop: '1px dashed var(--accent-border)',
             borderBottom: '1px dashed var(--accent-border)',
           }}>
-            <Link href={kaisen ? '/kaisen' : '/smaho'} style={{
+            <DiagnoseLink href={kaisen ? '/kaisen' : '/smaho'} slug={slug} placement="mid" style={{
               fontSize: 14, fontWeight: 700,
               color: 'var(--accent)',
               textDecoration: 'none',
             }}>
-              {kaisen ? 'あなたのネット回線' : 'あなたのスマホ代'}、最適ですか？→ <span style={{ textDecoration: 'underline' }}>無料で診断する</span>
-            </Link>
+              {hasTriage(slug) ? '直しても毎晩遅いなら、回線の見直しどき。' : `${kaisen ? 'あなたのネット回線' : 'あなたのスマホ代'}、最適ですか？`}→ <span style={{ textDecoration: 'underline' }}>無料で診断する</span>
+            </DiagnoseLink>
           </div>
         );
         ctaInserted = true;
@@ -319,6 +321,7 @@ export default async function BlogDetailPage({
   const showToc = h2List.length >= 2;
   const midCtaH2Index = h2List.length >= 3 ? 2 : 0;
   const minutes = readingMinutes(post.content);
+  const updatedAt = (post as Post & { updatedAt?: string }).updatedAt;
 
   const imageSrc = getImageSrc(post);
   const getCategory = (s: string) => {
@@ -340,7 +343,7 @@ export default async function BlogDetailPage({
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: updatedAt ?? post.publishedAt,
     author: { '@type': 'Organization', name: 'スマートプラン' },
     publisher: {
       '@type': 'Organization',
@@ -399,7 +402,7 @@ export default async function BlogDetailPage({
             fontSize: 12, color: 'var(--text-muted)',
             marginBottom: 12,
           }}>
-            <span>{formatDate(post.publishedAt)}</span>
+            <span>{formatDate(post.publishedAt)}{updatedAt && `（${formatDate(updatedAt)}更新）`}</span>
             <span>約{minutes}分で読めます</span>
           </div>
           <p style={{
@@ -409,11 +412,13 @@ export default async function BlogDetailPage({
             {post.description}
           </p>
           <p style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.7, margin: '10px 0 0' }}>
-            ※本文の料金は記事公開時点のものです。最新料金は
+            ※本文の料金は{updatedAt ? `${formatDate(updatedAt)}` : '記事公開'}時点のものです。最新料金は
             <a href="#latest-prices" style={{ color: 'var(--accent)' }}>記事末尾の料金表</a>
             をご確認ください。
           </p>
         </header>
+
+        <WifiTriage slug={slug} />
 
         {showToc && (
           <aside style={{
@@ -450,7 +455,7 @@ export default async function BlogDetailPage({
         )}
 
         <div className="sp-blog-body">
-          {renderBlocksWithMidCta(blocks, midCtaH2Index, kaisen)}
+          {renderBlocksWithMidCta(blocks, midCtaH2Index, kaisen, slug)}
         </div>
       </article>
 
@@ -465,13 +470,15 @@ export default async function BlogDetailPage({
         textAlign: 'center',
       }}>
         <div style={{ fontSize: 14, fontWeight: 600, opacity: 0.9, marginBottom: 8 }}>
-          自分にぴったりのプランは？
+          {hasTriage(slug) ? '試しても直らないときは' : '自分にぴったりのプランは？'}
         </div>
         <div style={{ fontSize: 18, fontWeight: 800, lineHeight: 1.5, marginBottom: 16 }}>
           AIがあなたに最適な<br />{kaisen ? 'ネット回線' : 'スマホプラン'}を無料で診断します
         </div>
-        <Link
+        <DiagnoseLink
           href={kaisen ? '/kaisen' : '/smaho'}
+          slug={slug}
+          placement="end"
           style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             padding: '14px 28px', minHeight: 52,
@@ -481,7 +488,7 @@ export default async function BlogDetailPage({
           }}
         >
           あなたに最適なプランを10問で診断 →
-        </Link>
+        </DiagnoseLink>
       </aside>
 
       {related.length > 0 && (

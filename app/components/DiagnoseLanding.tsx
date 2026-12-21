@@ -13,53 +13,69 @@ export type SavingExample = {
   note: string;
 };
 
-// 選択肢に順番にチェックが付いていくスマホ
+// 質問に順番にチェックが付き、最後に「料金が下がる」結果が出てくるスマホ。
+// 既定のスタイルが最後の状態で、動きは CSS アニメーションだけで表現する
 function PhoneArt() {
   return (
     <svg className={d.art} viewBox="0 0 300 300" aria-hidden="true">
+      <clipPath id="dg-screen"><rect x="74" y="18" width="152" height="264" rx="19" /></clipPath>
       <rect x="62" y="6" width="176" height="288" rx="30" fill="#161a21" />
       <rect x="74" y="18" width="152" height="264" rx="19" fill="#ffd21f" />
       <rect x="125" y="28" width="50" height="11" rx="5.5" fill="#161a21" />
-      {[62, 132, 202].map((y, i) => (
-        <g key={y}>
-          <rect x="88" y={y} width="124" height="56" rx="8" fill="#fff" />
-          <rect x="140" y={y + 22} width={[58, 44, 52][i]} height="12" rx="3" fill="#161a21" />
-          <circle cx="114" cy={y + 28} r="14" fill="none" stroke="#161a21" strokeWidth="4" />
-          <g className={d.tick} style={{ animationDelay: `${0.5 + i * 0.35}s` }}>
-            <circle cx="114" cy={y + 28} r="16" fill="#cf3412" />
-            <path d={`M106 ${y + 28}l6 6 11-12`} fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      {[50, 112, 174].map((y, i) => (
+        <g key={y} className={d[`card${i + 1}`]}>
+          <rect x="86" y={y} width="128" height="54" rx="8" fill="#fff" />
+          <rect x="142" y={y + 21} width={[58, 44, 52][i]} height="12" rx="3" fill="#161a21" />
+          <circle cx="114" cy={y + 27} r="15" fill="none" stroke="#161a21" strokeWidth="4" />
+          <g className={d[`tick${i + 1}`]}>
+            <circle cx="114" cy={y + 27} r="19" fill="#cf3412" />
+            <path d={`M105 ${y + 27}l7 7 13-14`} fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         </g>
       ))}
+      <g clipPath="url(#dg-screen)">
+        <g className={d.result}>
+          <rect x="74" y="176" width="152" height="130" fill="#161a21" />
+          <path d="M97 200l21 25 21-25M118 225v36M99 235h38M99 248h38" fill="none" stroke="#ffd21f" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+          <path className={d.arrow} d="M182 198v58M162 238l20 21 20-21" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      </g>
     </svg>
   );
 }
 
-// 電波が順番に広がる家
+// 弱かった電波が強く広がり、窓に明かりがついてチェックが付く家
 function HouseArt() {
   return (
     <svg className={d.art} viewBox="0 0 300 300" aria-hidden="true">
       <path d="M52 146h196v144H52z" fill="#fff" />
       <path d="M190 146h58v144h-58z" fill="#e3e0da" />
       <path d="M150 34L286 150H14z" fill="#161a21" />
-      <path d="M76 212h48v78H76z" fill="#161a21" />
+      <rect x="72" y="176" width="58" height="58" rx="5" fill="#161a21" />
+      <rect className={d.light} x="80" y="184" width="42" height="42" rx="2" fill="#ffd21f" />
+      <path d="M101 184v42M80 205h42" stroke="#161a21" strokeWidth="6" />
       <rect x="160" y="236" width="62" height="54" rx="8" fill="#ffd21f" />
       <circle cx="178" cy="272" r="5" fill="#161a21" />
       <path d="M192 272h18" stroke="#161a21" strokeWidth="6" strokeLinecap="round" />
       <g fill="none" stroke="#cf3412" strokeWidth="10" strokeLinecap="round">
-        <path className={d.tick} style={{ animationDelay: '.5s' }} d="M176 220a20 20 0 0130 0" />
-        <path className={d.tick} style={{ animationDelay: '.8s' }} d="M161 203a41 41 0 0160 0" />
-        <path className={d.tick} style={{ animationDelay: '1.1s' }} d="M146 186a62 62 0 0190 0" />
+        <path className={d.wave1} d="M176 220a20 20 0 0130 0" />
+        <path className={d.wave2} d="M161 203a41 41 0 0160 0" />
+        <path className={d.wave3} d="M146 186a62 62 0 0190 0" />
+      </g>
+      <g className={d.badge}>
+        <circle cx="150" cy="98" r="32" fill="#ffd21f" />
+        <path d="M134 98l12 12 21-24" fill="none" stroke="#161a21" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
   );
 }
 
 export function DiagnoseLanding({
-  kind, title, examples, targets, faq, jsonLd, onStart,
+  kind, titleLines, examples, targets, faq, jsonLd, onStart,
 }: {
   kind: 'smaho' | 'kaisen';
-  title: ReactNode;
+  // 改行位置はブラウザ任せにせず固定する（Safari は文節での折り返しに未対応）
+  titleLines: [string, string, string];
   examples: SavingExample[];
   targets: ReactNode;
   faq: ReadonlyArray<{ question: string; answer: string }>;
@@ -74,7 +90,7 @@ export function DiagnoseLanding({
         <section className={s.hero}>
           <div className={d.hero}>
             <div>
-              <h1>{title}</h1>
+              <h1>{titleLines[0]}<br />{titleLines[1]}<br className={d.spBreak} />{titleLines[2]}</h1>
               <button type="button" onClick={onStart} className={`${s.btn} ${s.heroMain} ${d.start}`}>
                 診断スタート<span aria-hidden="true">→</span>
               </button>

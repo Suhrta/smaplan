@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useState, useEffect, useRef } from 'react';
+import { takeDiagnoseFrom } from '../components/DiagnoseLink';
 import Link from 'next/link';
 import { getLink, getImpression, isAffiliate } from '@/data/affiliateLinks';
 import { track } from '@/lib/analytics';
@@ -318,14 +318,6 @@ function CostInput({
 const STORAGE_KEY = 'smaho_diagnose_progress';
 
 export default function Home() {
-  return (
-    <Suspense>
-      <HomeInner />
-    </Suspense>
-  );
-}
-
-function HomeInner() {
   const [view, setView] = useState<View>('landing');
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -333,7 +325,6 @@ function HomeInner() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<DiagnoseResult | null>(null);
   const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const searchParams = useSearchParams();
   const restoredRef = useRef(false);
 
   useEffect(() => {
@@ -343,7 +334,8 @@ function HomeInner() {
   useEffect(() => {
     if (restoredRef.current) return;
     restoredRef.current = true;
-    const encoded = searchParams.get('a');
+    // useSearchParams を使うと本文が最初のHTMLに含まれなくなるため、ここで直接読む
+    const encoded = new URLSearchParams(window.location.search).get('a');
     if (encoded) {
       try {
         const decoded = JSON.parse(atob(encoded)) as Answers;
@@ -364,7 +356,7 @@ function HomeInner() {
         }
       }
     } catch { /* ignore */ }
-  }, [searchParams]);
+  }, []);
 
   useEffect(() => {
     if (view === 'diagnose') {
@@ -387,7 +379,7 @@ function HomeInner() {
   }, [view, step]);
 
   function startDiagnose() {
-    track('diagnose_start');
+    track('diagnose_start', { from: takeDiagnoseFrom() });
     maxStepRef.current = -1;
     setView('diagnose');
     setStep(0);
@@ -540,7 +532,7 @@ function HomeInner() {
     return (
       <DiagnoseLanding
         kind="smaho"
-        title={<>スマホ代、<br />10問で見直す。</>}
+        titleLines={['スマホ代、', '10問で', '見直す。']}
         examples={[
           example('docomo_max', 'ahamo_30gb', '無制限から40GBへ'),
           example('ymobile_simple3_s', 'iijmio_5gb', '同じ5GBのまま'),
