@@ -538,7 +538,12 @@ export default function Home() {
           example('ymobile_simple3_s', 'iijmio_5gb', '同じ5GBのまま'),
           example('ahamo_110gb', 'rakuten_saikyo', '120GBから無制限へ'),
         ]}
-        targets={<>{Array.from(new Set(plans.map(p => p.carrier.replace(/（.*/, '')))).join('、')}の全{plans.length}プラン。<Link href="/carriers">料金一覧を見る</Link></>}
+        tilesTitle={`比べるのは、この${new Set(plans.map(p => p.carrier.replace(/（.*/, ''))).size}ブランド。`}
+        tilesNote="各ブランドでいちばん安いプランの割引前の月額です（税込）。"
+        tiles={Array.from(new Set(plans.map(p => p.carrier.replace(/（.*/, '')))).map(name => {
+          const own = plans.filter(p => p.carrier.replace(/（.*/, '') === name).sort((a, b) => a.monthly_cost - b.monthly_cost);
+          return { name, cost: own[0].monthly_cost, from: own.length > 1, href: `/carrier/${own[0].id}` };
+        })}
         faq={FAQ_ITEMS}
         jsonLd={FAQ_JSON_LD}
         onStart={startDiagnose}

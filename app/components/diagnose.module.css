@@ -16,8 +16,14 @@
 .card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); color: #4b515b; }
 .card dd { margin: 0; white-space: nowrap; }
 .card .after { color: var(--ink); font-weight: 700; }
-.targets { margin: 16px 0 0; font-size: 15px; line-height: 2; }
-.targets a { color: var(--shu); font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.tiles li > * { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; height: 100%; min-height: 92px; padding: 14px 16px; border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.tiles a:hover { outline: 2px solid var(--ink); }
+.tileName { font-size: 14px; font-weight: 700; line-height: 1.4; text-wrap: balance; white-space: pre-line; }
+.tileCost { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
+.tileCost small { margin-left: 2px; font-size: 13px; letter-spacing: 0; }
+.tileStatus { font-size: 12px; font-weight: 700; color: var(--shu); }
+.all { width: 100%; max-width: 380px; margin-top: 20px; }
 
 /* 4.4秒の動きを3回くり返し、最後の状態で止まる */
 @media (prefers-reduced-motion: no-preference) {
@@ -61,6 +67,10 @@
   .spBreak { display: inline; }
   .start { grid-column: 1 / -1; max-width: none; margin-top: 16px; }
   .hero p { grid-column: 1 / -1; margin: 0; text-align: center; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+  .tiles li > * { padding: 12px 14px; }
+  .tileCost { font-size: 25px; }
+  .all { max-width: none; }
   .cards { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
   .card { padding: 18px; }
   .saving { margin: 8px 0 12px; }

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import Link from 'next/link';
 import s from '../home.module.css';
 import d from './diagnose.module.css';
 import { SiteHeader } from './SiteHeader';
@@ -12,6 +12,9 @@ export type SavingExample = {
   afterCost: number;
   note: string;
 };
+
+// 比べるブランド・回線の1マス。status（割引料金・受付停止中など条件つき）があるものは最後に並べる。href がないもの（詳細ページ未作成）は押せない表示にする
+export type CompareTile = { name: string; cost: number; from: boolean; href?: string; status?: string };
 
 // 質問に順番にチェックが付き、最後に「料金が下がる」結果が出てくるスマホ。
 // 既定のスタイルが最後の状態で、動きは CSS アニメーションだけで表現する
@@ -71,13 +74,15 @@ function HouseArt() {
 }
 
 export function DiagnoseLanding({
-  kind, titleLines, examples, targets, faq, jsonLd, onStart,
+  kind, titleLines, examples, tiles, tilesTitle, tilesNote, faq, jsonLd, onStart,
 }: {
   kind: 'smaho' | 'kaisen';
   // 改行位置はブラウザ任せにせず固定する（Safari は文節での折り返しに未対応）
   titleLines: [string, string, string];
   examples: SavingExample[];
-  targets: ReactNode;
+  tiles: CompareTile[];
+  tilesTitle: string;
+  tilesNote: string;
   faq: ReadonlyArray<{ question: string; answer: string }>;
   jsonLd: object;
   onStart: () => void;
@@ -122,8 +127,21 @@ export function DiagnoseLanding({
 
         <section className={s.section}>
           <div className={s.wrap}>
-            <h2 className={s.h2s}>比べるプラン</h2>
-            <p className={d.targets}>{targets}</p>
+            <h2 className={s.h2s}>{tilesTitle}</h2>
+            <ul className={d.tiles}>
+              {[...tiles].sort((a, b) => Number(!!a.status) - Number(!!b.status) || a.cost - b.cost).map(t => {
+                const body = (
+                  <>
+                    <span className={d.tileName}>{t.name}</span>
+                    <span className={d.tileCost}><Yen value={t.cost} /><small>円{t.from && '〜'}</small></span>
+                    {t.status && <span className={d.tileStatus}>{t.status}</span>}
+                  </>
+                );
+                return <li key={t.name}>{t.href ? <Link href={t.href}>{body}</Link> : <div>{body}</div>}</li>;
+              })}
+            </ul>
+            <p className={s.note}>{tilesNote}</p>
+            {kind === 'smaho' && <Link href="/carriers" className={`${s.btn} ${d.all}`}>全プランの料金を見る</Link>}
           </div>
         </section>
 

@@ -7,6 +7,7 @@ import { getKaisenLink, getKaisenImpression, getKaisenCta, isKaisenAffiliate } f
 import { track } from '@/lib/analytics';
 import { VerifiedNote, oldestVerifiedAt } from '@/app/components/VerifiedNote';
 import kaisenPlansData from '@/data/kaisen-plans.json';
+import { KAISEN_PAGE_IDS } from '@/lib/kaisenPages';
 import { SiteHeader, LogoHeader } from '@/app/components/SiteHeader';
 import { SiteFooter } from '@/app/components/SiteFooter';
 import { DiagnoseLanding } from '@/app/components/DiagnoseLanding';
@@ -434,7 +435,19 @@ export default function KaisenPage() {
             after: HOME_5G.name, afterCost: HOME_5G.monthly_cost_house, note: '工事なしのルーター',
           },
         ]}
-        targets={<>{kaisenPlansData.map(p => p.name).join('、')}の全{PLAN_COUNT}プラン。</>}
+        tilesTitle={`比べるのは、この${PLAN_COUNT}回線。`}
+        tilesNote="割引前の月額です（税込）。「〜」はマンションの料金で、戸建ては高くなります。NURO光は24か月目までの割引料金で、通常はマンション5,720円です。eo光は戸建ての料金です。"
+        tiles={kaisenPlansData.map(p => {
+          // マンション料金が未確認の回線（eo光）は、確認できた戸建ての料金を出す
+          const cost = p.verified_at ? Math.min(p.monthly_cost_house, p.monthly_cost_mansion) : p.monthly_cost_house;
+          return {
+            name: p.name.replace(' モバイル', '\nモバイル'),
+            cost,
+            from: cost < p.monthly_cost_house,
+            href: KAISEN_PAGE_IDS.has(p.id) ? `/kaisen/${p.id}` : undefined,
+            status: 'sales_suspended' in p ? '新規受付 停止中' : 'price_note' in p ? '2年割の適用中' : undefined,
+          };
+        })}
         faq={KAISEN_FAQ_ITEMS}
         jsonLd={KAISEN_FAQ_JSON_LD}
         onStart={startDiagnose}
