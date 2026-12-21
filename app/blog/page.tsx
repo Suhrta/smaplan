@@ -1,21 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import posts from '@/data/blog-posts.json';
 import { SiteHeader } from '../components/SiteHeader';
+import { SiteFooter } from '../components/SiteFooter';
+import { isKaisenPost } from '../components/BlogPlanBox';
 import { Breadcrumb } from '../components/Breadcrumb';
 
-type Post = (typeof posts)[number];
 
-function getImageSrc(post: Post): string {
-  const pngPath = resolve(process.cwd(), 'public', 'blog', `${post.slug}.png`);
-  if (existsSync(pngPath)) return `/blog/${post.slug}.png`;
-  const svgPath = resolve(process.cwd(), 'public', 'blog', `${post.slug}.svg`);
-  if (existsSync(svgPath)) return `/blog/${post.slug}.svg`;
-  const type = ('type' in post ? (post as Post & { type?: string }).type : undefined) || 'smaho';
-  if (type === 'kaisen') return '/blog/fallback-kaisen.svg';
-  return '/blog/fallback-smaho.svg';
+// 記事の種類がひと目で分かる目印（回線＝家、スマホ＝端末）
+function PostIcon({ kaisen }: { kaisen: boolean }) {
+  return (
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style={{ flexShrink: 0, borderRadius: 8, background: kaisen ? 'var(--ink)' : 'var(--ki)' }}>
+      {kaisen ? (
+        <><path d="M17 31h30v20H17z" fill="#fff" /><path d="M32 13l22 19H10z" fill="var(--shu)" /><path d="M27 38h10v13H27z" fill="var(--ink)" /></>
+      ) : (
+        <><rect x="20" y="10" width="24" height="44" rx="5" fill="var(--ink)" /><rect x="23" y="16" width="18" height="30" rx="2" fill="#fff" /><path d="M27 23l5 6 5-6M32 29v10M27 31h10M27 35h10" fill="none" stroke="var(--shu)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></>
+      )}
+    </svg>
+  );
 }
 
 export const metadata: Metadata = {
@@ -86,27 +88,13 @@ export default function BlogIndexPage() {
             key={post.slug}
             href={`/blog/${post.slug}`}
             style={{
-              display: 'flex', gap: 14, padding: '14px 16px',
+              display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px',
               background: 'var(--bg-card)',
-              border: '1px solid var(--border)', borderRadius: 12,
+              border: '1px solid var(--border)', borderRadius: 10,
               textDecoration: 'none', color: 'var(--text-main)',
             }}
           >
-            <img
-              src={getImageSrc(post)}
-              alt=""
-              width={88}
-              height={88}
-              loading="lazy"
-              decoding="async"
-              style={{
-                width: 88, height: 88,
-                objectFit: 'cover',
-                borderRadius: 8,
-                flexShrink: 0,
-                background: 'var(--accent-light)',
-              }}
-            />
+            <PostIcon kaisen={isKaisenPost(post.slug)} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 }}>
                 {formatDate(post.publishedAt)}
@@ -117,15 +105,6 @@ export default function BlogIndexPage() {
               }}>
                 {post.title}
               </div>
-              <div style={{
-                fontSize: 13, color: 'var(--text-sub)', lineHeight: 1.6,
-                display: '-webkit-box',
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden',
-              }}>
-                {post.description}
-              </div>
             </div>
           </Link>
         ))}
@@ -133,20 +112,20 @@ export default function BlogIndexPage() {
 
       <div style={{ textAlign: 'center', marginTop: 32 }}>
         <Link
-          href="/"
+          href="/smaho"
           style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             padding: '14px 32px', minHeight: 52,
             background: 'var(--accent)', color: '#fff',
-            borderRadius: 12, textDecoration: 'none',
+            borderRadius: 10, textDecoration: 'none',
             fontSize: 16, fontWeight: 700,
-            boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)',
           }}
         >
-          🤖 AI診断を試す →
+          AI診断を試す →
         </Link>
       </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

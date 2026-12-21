@@ -5,6 +5,7 @@ import plans from '@/data/plans.json';
 import contents from '@/data/carrier-contents.json';
 import { getLink, getImpression, isAffiliate } from '@/data/affiliateLinks';
 import { SiteHeader } from '../../components/SiteHeader';
+import { SiteFooter } from '../../components/SiteFooter';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { TrackedLink } from '../../components/TrackedLink';
 import { VerifiedNote } from '../../components/VerifiedNote';
@@ -115,7 +116,7 @@ export default async function CarrierDetailPage({
 
       <section style={{
         background: 'var(--bg-card)', border: '1px solid var(--border)',
-        borderRadius: 16, padding: '24px 20px', marginBottom: 24,
+        borderRadius: 10, padding: '24px 20px', marginBottom: 24,
       }}>
         <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>
           {plan.carrier_parent} / {plan.carrier}
@@ -157,17 +158,17 @@ export default async function CarrierDetailPage({
             fontSize: 12, padding: '4px 10px',
             background: 'var(--bg)', color: 'var(--text-sub)',
             borderRadius: 6, border: '1px solid var(--border)',
-          }}>📊 {dataLabel}</span>
+          }}>{dataLabel}</span>
           <span style={{
             fontSize: 12, padding: '4px 10px',
             background: 'var(--bg)', color: 'var(--text-sub)',
             borderRadius: 6, border: '1px solid var(--border)',
-          }}>📞 {plan.call_included}</span>
+          }}>{plan.call_included}</span>
           <span style={{
             fontSize: 12, padding: '4px 10px',
             background: 'var(--bg)', color: 'var(--text-sub)',
             borderRadius: 6, border: '1px solid var(--border)',
-          }}>📡 {plan.network}</span>
+          }}>{plan.network}</span>
         </div>
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.8, color: 'var(--text-main)' }}>
           {content.summary}
@@ -179,12 +180,12 @@ export default async function CarrierDetailPage({
           fontSize: 20, fontWeight: 700, margin: '0 0 14px',
           color: 'var(--text-main)',
         }}>
-          ✅ メリット
+          メリット
         </h2>
         <ul style={{
           listStyle: 'none', padding: 0, margin: 0,
           background: 'var(--bg-card)',
-          border: '1px solid var(--border)', borderRadius: 12,
+          border: '1px solid var(--border)', borderRadius: 10,
           overflow: 'hidden',
         }}>
           {content.merits.map((m, i) => (
@@ -214,12 +215,12 @@ export default async function CarrierDetailPage({
           fontSize: 20, fontWeight: 700, margin: '0 0 14px',
           color: 'var(--text-main)',
         }}>
-          ⚠️ デメリット
+          デメリット
         </h2>
         <ul style={{
           listStyle: 'none', padding: 0, margin: 0,
           background: 'var(--bg-card)',
-          border: '1px solid var(--border)', borderRadius: 12,
+          border: '1px solid var(--border)', borderRadius: 10,
           overflow: 'hidden',
         }}>
           {content.demerits.map((d, i) => (
@@ -261,7 +262,7 @@ export default async function CarrierDetailPage({
               border: '1px solid var(--border)', borderRadius: 10,
               fontSize: 14, color: 'var(--text-main)', fontWeight: 500,
             }}>
-              ✔ {r}
+              {r}
             </li>
           ))}
         </ul>
@@ -271,17 +272,16 @@ export default async function CarrierDetailPage({
         display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 32,
       }}>
         <Link
-          href="/"
+          href="/smaho"
           style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             width: '100%', minHeight: 52,
             background: 'var(--accent)', color: '#fff',
-            borderRadius: 12, textDecoration: 'none',
+            borderRadius: 10, textDecoration: 'none',
             fontSize: 16, fontWeight: 700,
-            boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)',
           }}
         >
-          🤖 AI診断で自分に合うプランを探す
+          AI診断で自分に合うプランを探す
         </Link>
         <TrackedLink
           href={affiliateHref}
@@ -294,7 +294,7 @@ export default async function CarrierDetailPage({
             width: '100%', minHeight: 48,
             background: 'var(--bg-card)', color: 'var(--accent)',
             border: '2px solid var(--accent)',
-            borderRadius: 12, textDecoration: 'none',
+            borderRadius: 10, textDecoration: 'none',
             fontSize: 15, fontWeight: 700,
           }}
         >
@@ -317,7 +317,7 @@ export default async function CarrierDetailPage({
             overflowX: 'auto',
             background: 'var(--bg-card)',
             border: '1px solid var(--border)',
-            borderRadius: 12,
+            borderRadius: 10,
           }}>
             <table style={{
               width: '100%', borderCollapse: 'collapse', fontSize: 13,
@@ -418,6 +418,7 @@ export default async function CarrierDetailPage({
         </Link>
       </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

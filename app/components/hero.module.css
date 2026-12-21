@@ -1,0 +1,29 @@
+.art { display: block; width: 100%; height: auto; overflow: visible; }
+.word { font-family: var(--font-noto), "Noto Sans JP", sans-serif; font-size: 120px; font-weight: 800; letter-spacing: -0.03em; }
+/* 切り終わった状態 */
+.bill { transform-origin: 0 110px; transform: translateX(-12px) rotate(3.2deg); }
+.scissors { transform: translate(650px, 274px) rotate(4deg); }
+.bladeL { transform: rotate(-13deg); }
+.bladeR { transform: rotate(13deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scissors { animation: scissors 1.5s cubic-bezier(.5, 0, .3, 1) .5s backwards; }
+  .bladeL { animation: snipL 1.5s ease-in-out .5s backwards; }
+  .bladeR { animation: snipR 1.5s ease-in-out .5s backwards; }
+  .bill { animation: drop .8s cubic-bezier(.3, 1.9, .5, 1) 1.45s backwards; }
+  .cut { animation: land .5s cubic-bezier(.3, 1.8, .5, 1) 1.5s backwards; }
+}
+@keyframes scissors {
+  from { transform: translate(650px, 372px); }
+  30% { transform: translate(650px, 300px); }
+  65% { transform: translate(650px, 212px); }
+}
+@keyframes snipL { from { transform: rotate(-20deg); } 22% { transform: rotate(-3deg); } 40% { transform: rotate(-18deg); } 65% { transform: rotate(0); } }
+@keyframes snipR { from { transform: rotate(20deg); } 22% { transform: rotate(3deg); } 40% { transform: rotate(18deg); } 65% { transform: rotate(0); } }
+@keyframes drop { from { transform: translateX(0) rotate(0); } }
+@keyframes land { from { transform: translateY(-14px); } }
+
+@media (max-width: 760px) {
+  /* スマホでは画面の右端いっぱいまで広げる */
+  .art { width: 106%; max-width: none; }
+}

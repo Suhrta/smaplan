@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import plans from '@/data/plans.json';
 import { SiteHeader } from '../components/SiteHeader';
+import { SiteFooter } from '../components/SiteFooter';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { TrackedLink } from '../components/TrackedLink';
 import { VerifiedNote, oldestVerifiedAt } from '../components/VerifiedNote';
@@ -94,7 +95,7 @@ export default function CarriersIndexPage() {
         margin: '0 0 20px',
       }}>
         主要20プランのメリット・デメリットを中立的にまとめています。<br />
-        迷ったら<Link href="/" style={{ color: 'var(--accent)', fontWeight: 700 }}>10問のAI診断</Link>で自分に合うプランを見つけてください。
+        迷ったら<Link href="/smaho" style={{ color: 'var(--accent)', fontWeight: 700 }}>10問のAI診断</Link>で自分に合うプランを見つけてください。
       </p>
       <VerifiedNote verifiedAt={verifiedAt} style={{ marginTop: -8 }} />
 
@@ -117,8 +118,8 @@ export default function CarriersIndexPage() {
               href={`/smaho/data/${t.slug}`}
               style={{
                 padding: '8px 14px', background: 'var(--bg-card)',
-                border: '1px solid var(--border)', borderRadius: 999,
-                fontSize: 13, fontWeight: 600, textDecoration: 'none', color: 'var(--accent)',
+                border: '2px solid var(--text-main)', borderRadius: 8,
+                fontSize: 14, fontWeight: 700, textDecoration: 'none', color: 'var(--text-main)',
               }}
             >
               {t.label}の最安 →
@@ -132,8 +133,7 @@ export default function CarriersIndexPage() {
           <section key={groupName}>
             <h2 style={{
               fontSize: 18, fontWeight: 700, margin: '0 0 12px',
-              color: 'var(--accent)',
-              borderLeft: '4px solid var(--accent)', paddingLeft: 10,
+              color: 'var(--text-main)',
             }}>
               {groupName}
             </h2>
@@ -148,7 +148,7 @@ export default function CarriersIndexPage() {
                     style={{
                       position: 'relative', padding: '14px 16px',
                       background: 'var(--bg-card)',
-                      border: '1px solid var(--border)', borderRadius: 12,
+                      border: '1px solid var(--border)', borderRadius: 10,
                     }}
                   >
                   <Link
@@ -170,9 +170,9 @@ export default function CarriersIndexPage() {
                       <div style={{
                         textAlign: 'right', flexShrink: 0,
                       }}>
-                        <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--accent)' }}>
+                        <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
                           {p.monthly_cost.toLocaleString()}
-                          <span style={{ fontSize: 11, fontWeight: 600 }}>円/月</span>
+                          <span style={{ fontSize: 11, fontWeight: 600, marginLeft: 3, letterSpacing: 0 }}>円/月</span>
                         </div>
                         <div style={{ fontSize: 11, color: 'var(--text-sub)' }}>
                           {dataLabel}
@@ -225,20 +225,20 @@ export default function CarriersIndexPage() {
 
       <div style={{ textAlign: 'center', marginTop: 32 }}>
         <Link
-          href="/"
+          href="/smaho"
           style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             padding: '14px 32px', minHeight: 52,
             background: 'var(--accent)', color: '#fff',
-            borderRadius: 12, textDecoration: 'none',
+            borderRadius: 10, textDecoration: 'none',
             fontSize: 16, fontWeight: 700,
-            boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)',
           }}
         >
-          🤖 AI診断を試す →
+          AI診断を試す →
         </Link>
       </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

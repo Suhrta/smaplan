@@ -1,42 +1,16 @@
 import { mkdir } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const IMAGES_DIR = resolve(__dirname, '..', '..', 'public', 'blog');
-const ICON_PATH = resolve(__dirname, '..', '..', 'public', 'icon-192.png');
-const ICON_B64 = `data:image/png;base64,${readFileSync(ICON_PATH).toString('base64')}`;
 
+// サイトと同じ配色（朱・墨・黄・薄地）。カテゴリごとに背景色を変える
 const TEMPLATES = {
-  comparison: {
-    bg: 'linear-gradient(135deg, #1D4ED8 0%, #60A5FA 100%)',
-    color: '#FFFFFF',
-    badgeStyle: 'background: rgba(255,255,255,0.15); color: #FFFFFF; border: 2px solid rgba(255,255,255,0.45);',
-    badgeText: 'COMPARISON',
-    brandColor: '#FFFFFF',
-  },
-  review: {
-    bg: 'linear-gradient(135deg, #0F172A 0%, #334155 100%)',
-    color: '#FFFFFF',
-    badgeStyle: 'background: rgba(29, 78, 216, 0.18); color: #93C5FD; border: 2px solid #1D4ED8;',
-    badgeText: 'REVIEW',
-    brandColor: '#FFFFFF',
-  },
-  guide: {
-    bg: 'linear-gradient(135deg, #EFF6FF 0%, #BFDBFE 100%)',
-    color: '#0F172A',
-    badgeStyle: 'background: #1D4ED8; color: #FFFFFF; border: 2px solid #1D4ED8;',
-    badgeText: 'GUIDE',
-    brandColor: '#1D4ED8',
-  },
-  knowledge: {
-    bg: 'linear-gradient(135deg, #EFF6FF 0%, #BFDBFE 100%)',
-    color: '#0F172A',
-    badgeStyle: 'background: #1D4ED8; color: #FFFFFF; border: 2px solid #1D4ED8;',
-    badgeText: 'KNOWLEDGE',
-    brandColor: '#1D4ED8',
-  },
+  comparison: { bg: '#cf3412', color: '#fff', mark: '#fff', yen: '#cf3412', label: '比較' },
+  review: { bg: '#161a21', color: '#fff', mark: '#cf3412', yen: '#fff', label: 'レビュー' },
+  guide: { bg: '#ffd21f', color: '#161a21', mark: '#161a21', yen: '#ffd21f', label: 'ガイド' },
+  knowledge: { bg: '#f5f5f3', color: '#161a21', mark: '#cf3412', yen: '#fff', label: '基礎知識' },
 };
 
 function escapeHtml(s) {
@@ -70,60 +44,48 @@ function buildHtml(title, category) {
     .container {
       position: absolute;
       inset: 0;
-      padding: 88px 96px;
+      padding: 64px 80px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .top { display: flex; align-items: center; }
-    .badge {
-      display: inline-block;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      ${t.badgeStyle}
-    }
+    .badge { font-size: 30px; font-weight: 800; }
     .middle {
       display: flex;
       flex-direction: column;
       justify-content: center;
       flex: 1;
-      padding: 40px 0;
+      padding: 24px 0;
     }
     .title {
-      font-size: 64px;
+      font-size: 80px;
       font-weight: 900;
       line-height: 1.32;
-      letter-spacing: 0.01em;
-      max-height: calc(64px * 1.32 * 4);
+      letter-spacing: -0.02em;
+      max-height: calc(80px * 1.32 * 4);
       overflow: hidden;
       word-break: auto-phrase;
       overflow-wrap: anywhere;
     }
     .title.long {
-      font-size: 54px;
-      max-height: calc(54px * 1.32 * 4);
+      font-size: 68px;
+      max-height: calc(68px * 1.32 * 4);
     }
     .title.xlong {
-      font-size: 46px;
-      max-height: calc(46px * 1.32 * 5);
+      font-size: 60px;
+      max-height: calc(60px * 1.32 * 5);
     }
     .bottom {
       display: flex;
-      justify-content: flex-end;
+      justify-content: flex-start;
       align-items: center;
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      color: ${t.brandColor};
-    }
-    .brand-icon {
-      width: 44px; height: 44px;
-      object-fit: contain;
+      color: ${t.color};
     }
     .brand-text {
       display: flex;
@@ -146,14 +108,14 @@ function buildHtml(title, category) {
 <body>
   <div class="container">
     <div class="top">
-      <span class="badge">${t.badgeText}</span>
+      <span class="badge">${t.label}</span>
     </div>
     <div class="middle">
       <div class="title ${titleEsc.length >= 36 ? 'xlong' : titleEsc.length >= 24 ? 'long' : ''}">${titleEsc}</div>
     </div>
     <div class="bottom">
       <div class="brand">
-        <img class="brand-icon" src="${ICON_B64}" alt="" />
+        <svg width="44" height="44" viewBox="0 0 26 26"><rect width="26" height="26" rx="5" fill="${t.mark}" /><path d="M7 6.5l6 7 6-7M13 13.5v7M8 14h10M8 17.5h10" fill="none" stroke="${t.yen}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         <span class="brand-text">
           <span class="brand-name">スマートプラン</span>
           <span class="brand-url">smaplan.com</span>

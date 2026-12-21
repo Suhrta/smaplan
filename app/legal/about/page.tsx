@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONTACT_FORM_URL } from '@/lib/site';
 import { SiteHeader } from '@/app/components/SiteHeader';
+import { SiteFooter } from '@/app/components/SiteFooter';
 import { Breadcrumb } from '@/app/components/Breadcrumb';
 
 export const metadata: Metadata = {
@@ -90,6 +91,7 @@ export default function AboutPage() {
           </p>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

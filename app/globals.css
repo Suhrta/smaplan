@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #111111;
+  --color-ink: #161a21;
   --color-ink-sub: #555555;
   --color-ink-muted: #888888;
   --color-line: #e8e8e8;
   --color-surface: #f8f8fa;
-  --color-brand: #4338ca;
-  --color-brand-hover: #3730a3;
+  --color-brand: #cf3412;
+  --color-brand-hover: #a92708;
   --color-brand-soft: #f8f7ff;
   --color-brand-tint: #ede9fe;
   --color-brand-mid: #c4b5fd;
@@ -21,17 +21,24 @@
 }
 
 :root {
+  /* 新デザインの基本色：墨・朱・罫線・薄地 */
+  --ink: #161a21;
+  --shu: #cf3412;
+  --shu-dark: #a92708;
+  --ki: #ffd21f;
+  --rule: #dcdfe4;
+  --paper: #f5f5f3;
   --bg: #ffffff;
   --bg-card: #ffffff;
-  --bg-soft: #f8f9fc;
-  --text-main: #1a1f36;
-  --text-sub: #4a5168;
-  --text-muted: #8890a4;
-  --accent: #4338ca;
-  --accent-hover: #3730a3;
-  --accent-light: #f0f0ff;
-  --accent-border: #c7c4f3;
-  --border: #e8eaf0;
+  --bg-soft: #f5f5f3;
+  --text-main: #161a21;
+  --text-sub: #4b515b;
+  --text-muted: #6b717b;
+  --accent: #cf3412;
+  --accent-hover: #a92708;
+  --accent-light: #f5f5f3;
+  --accent-border: #dcdfe4;
+  --border: #dcdfe4;
   --success: #16A34A;
   --success-light: #DCFCE7;
   --warning: #B45309;
@@ -58,8 +65,10 @@ body {
   font-weight: 400;
   min-height: 100vh;
   line-height: 1.7;
-  word-break: keep-all;
-  overflow-wrap: break-word;
+  word-break: normal;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+  line-break: strict;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

@@ -123,7 +123,7 @@ export function BlogPlanBox({ slug, title, content }: { slug: string; title: str
   return (
     <section id="latest-prices" style={{
       marginTop: 40, padding: '20px 18px',
-      background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16,
+      background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10,
     }}>
       <h2 style={{ fontSize: 18, fontWeight: 800, margin: '0 0 6px', color: 'var(--text-main)' }}>
         関連プランの最新料金
@@ -137,7 +137,7 @@ export function BlogPlanBox({ slug, title, content }: { slug: string; title: str
           return (
             <div key={r.id} style={{
               position: 'relative', padding: '14px 14px',
-              border: '1px solid var(--border)', borderRadius: 12,
+              border: '1px solid var(--border)', borderRadius: 10,
             }}>
               <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-main)' }}>{r.name}</div>
               <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--accent)', margin: '2px 0' }}>{r.price}</div>

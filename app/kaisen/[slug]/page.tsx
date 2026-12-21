@@ -5,6 +5,7 @@ import plans from '@/data/kaisen-plans.json';
 import contents from '@/data/kaisen-contents.json';
 import { getKaisenLink, getKaisenImpression, getKaisenCta, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
 import { SiteHeader } from '../../components/SiteHeader';
+import { SiteFooter } from '../../components/SiteFooter';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { TrackedLink } from '../../components/TrackedLink';
 import { VerifiedNote, PriceChangeNote, salesSuspendedNote, type PriceChange } from '../../components/VerifiedNote';
@@ -129,7 +130,7 @@ export default async function KaisenDetailPage({
 
       <section style={{
         background: 'var(--bg-card)', border: '1px solid var(--border)',
-        borderRadius: 16, padding: '24px 20px', marginBottom: 24,
+        borderRadius: 10, padding: '24px 20px', marginBottom: 24,
       }}>
         <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>
           {plan.provider_parent} / {typeLabel(plan.type)}
@@ -223,7 +224,7 @@ export default async function KaisenDetailPage({
             borderRadius: 8, marginBottom: 12,
             fontSize: 13, color: '#92400e', fontWeight: 600,
           }}>
-            🎁 キャッシュバック特典あり — 詳細は申込先のページでご確認ください
+            キャッシュバック特典あり — 詳細は申込先のページでご確認ください
           </div>
         )}
 
@@ -242,7 +243,7 @@ export default async function KaisenDetailPage({
         <ul style={{
           listStyle: 'none', padding: 0, margin: 0,
           background: 'var(--bg-card)',
-          border: '1px solid var(--border)', borderRadius: 12,
+          border: '1px solid var(--border)', borderRadius: 10,
           overflow: 'hidden',
         }}>
           {content.merits.map((m, i) => (
@@ -277,7 +278,7 @@ export default async function KaisenDetailPage({
         <ul style={{
           listStyle: 'none', padding: 0, margin: 0,
           background: 'var(--bg-card)',
-          border: '1px solid var(--border)', borderRadius: 12,
+          border: '1px solid var(--border)', borderRadius: 10,
           overflow: 'hidden',
         }}>
           {content.demerits.map((d, i) => (
@@ -334,9 +335,8 @@ export default async function KaisenDetailPage({
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             width: '100%', minHeight: 52,
             background: 'var(--accent)', color: '#fff',
-            borderRadius: 12, textDecoration: 'none',
+            borderRadius: 10, textDecoration: 'none',
             fontSize: 16, fontWeight: 700,
-            boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)',
           }}
         >
           AI診断で自分に合う回線を探す
@@ -352,7 +352,7 @@ export default async function KaisenDetailPage({
             width: '100%', minHeight: 48,
             background: 'var(--bg-card)', color: 'var(--accent)',
             border: '2px solid var(--accent)',
-            borderRadius: 12, textDecoration: 'none',
+            borderRadius: 10, textDecoration: 'none',
             fontSize: 15, fontWeight: 700,
           }}
         >
@@ -378,7 +378,7 @@ export default async function KaisenDetailPage({
             overflowX: 'auto',
             background: 'var(--bg-card)',
             border: '1px solid var(--border)',
-            borderRadius: 12,
+            borderRadius: 10,
           }}>
             <table style={{
               width: '100%', borderCollapse: 'collapse', fontSize: 13,
@@ -494,6 +494,7 @@ export default async function KaisenDetailPage({
         </Link>
       </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

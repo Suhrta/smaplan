@@ -1,0 +1,25 @@
+/* 共通ヘッダー・フッター */
+.header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.pr { padding: 3px 16px; background: var(--paper); color: #5b616b; font-size: 11px; line-height: 1.6; text-align: center; }
+.pr a { margin-left: 6px; color: inherit; }
+.bar { display: flex; align-items: center; justify-content: space-between; max-width: 1180px; height: 56px; margin: 0 auto; padding: 0 20px; }
+.logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+.logo svg { display: block; }
+.nav { display: flex; gap: 4px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; }
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--shu); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.menuButton { display: none; width: 44px; height: 44px; margin-right: -10px; align-items: center; justify-content: center; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.menu { display: none; border-top: 1px solid var(--rule); padding: 4px 20px 12px; background: #fff; }
+.menu a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; }
+.menu a:last-child { border-bottom: 0; }
+@media (max-width: 680px) { .nav { display: none; } .menuButton { display: flex; } .menu { display: block; } }
+
+.footer { background: var(--ink); color: #c9ced6; font-size: 14px; }
+.footerInner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; max-width: 1180px; margin: 0 auto; padding: 48px 20px 32px; }
+.footerInner p { max-width: 28em; margin: 8px 0 0; }
+.footerName { color: #fff; font-size: 18px; font-weight: 800; }
+.footer nav { display: flex; flex-direction: column; }
+.footer a { display: flex; align-items: center; min-height: 40px; color: #fff; text-decoration: none; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footerNote { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; max-width: 1180px; margin: 0 auto; padding: 16px 20px 28px; border-top: 1px solid #3a414d; font-size: 12px; }
+@media (max-width: 680px) { .footerInner { grid-template-columns: 1fr 1fr; gap: 24px 16px; } .footerInner > div { grid-column: 1 / -1; } }

@@ -1,26 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import plans from '@/data/plans.json';
+import { DATA_TIERS, rankedPlans, type MobilePlan } from '@/lib/dataTiers';
 import { SiteHeader } from '../../../components/SiteHeader';
+import { SiteFooter } from '../../../components/SiteFooter';
 import { Breadcrumb } from '../../../components/Breadcrumb';
 import { TrackedNextLink } from '../../../components/TrackedLink';
 import { VerifiedNote, oldestVerifiedAt } from '../../../components/VerifiedNote';
 
-type Plan = (typeof plans)[number];
+type Plan = MobilePlan;
 
 // データ容量帯ごとの「最安」ランキングページ。
 // 検索意図: 「20GB 最安」「3GB 格安SIM」「無制限 スマホ 安い」など
-const TIERS: { slug: string; label: string; heading: string; match: (gb: number) => boolean }[] = [
-  { slug: '3gb', label: '3GB', heading: '3GB', match: (g) => g <= 3 },
-  { slug: '5gb', label: '5GB', heading: '5GB前後', match: (g) => g >= 4 && g <= 7 },
-  { slug: '10gb', label: '10GB', heading: '10GB前後', match: (g) => g >= 8 && g <= 14 },
-  { slug: '20gb', label: '20GB', heading: '20GB前後', match: (g) => g >= 15 && g <= 25 },
-  { slug: '30gb', label: '30GB', heading: '30GB前後', match: (g) => g >= 26 && g <= 45 },
-  { slug: '50gb', label: '50GB以上', heading: '50GB以上の大容量', match: (g) => g >= 46 && g !== 999 },
-  { slug: 'unlimited', label: 'データ無制限', heading: 'データ無制限', match: (g) => g === 999 },
-];
-
 // 「最新」表記は掲載プランの料金確認が済んでいるときだけ付ける
 function freshLabel(items: Plan[]): string {
   const v = oldestVerifiedAt(items);
@@ -30,18 +21,11 @@ function freshLabel(items: Plan[]): string {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return TIERS.map((t) => ({ gb: t.slug }));
+  return DATA_TIERS.map((t) => ({ gb: t.slug }));
 }
 
 function findTier(slug: string) {
-  return TIERS.find((t) => t.slug === slug);
-}
-
-function rankedPlans(tier: (typeof TIERS)[number]): Plan[] {
-  return plans
-    .filter((p) => tier.match(p.data_gb))
-    // 割引後の最安値は条件付きなので、順位は通常の月額料金で決める
-    .sort((a, b) => a.monthly_cost - b.monthly_cost);
+  return DATA_TIERS.find((t) => t.slug === slug);
 }
 
 export async function generateMetadata(
@@ -85,7 +69,7 @@ export default async function DataTierPage({
   const tier = findTier(gb);
   if (!tier) notFound();
   const ranked = rankedPlans(tier);
-  const others = TIERS.filter((t) => t.slug !== tier.slug);
+  const others = DATA_TIERS.filter((t) => t.slug !== tier.slug);
 
   const itemListLd = {
     '@context': 'https://schema.org',
@@ -141,7 +125,7 @@ export default async function DataTierPage({
                 style={{
                   display: 'block', padding: '14px 16px',
                   background: 'var(--bg-card)',
-                  border: '1px solid var(--border)', borderRadius: 12,
+                  border: '1px solid var(--border)', borderRadius: 10,
                   textDecoration: 'none', color: 'var(--text-main)',
                 }}
               >
@@ -160,9 +144,9 @@ export default async function DataTierPage({
                     </div>
                   </div>
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--accent)' }}>
+                    <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
                       {p.monthly_cost.toLocaleString()}
-                      <span style={{ fontSize: 11, fontWeight: 600 }}>円/月</span>
+                      <span style={{ fontSize: 11, fontWeight: 600, marginLeft: 3, letterSpacing: 0 }}>円/月</span>
                     </div>
                     <div style={{ fontSize: 11, color: 'var(--text-sub)' }}>{dataLabel}</div>
                   </div>
@@ -186,7 +170,7 @@ export default async function DataTierPage({
         )}
 
         <section style={{ marginTop: 36 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 12px', color: 'var(--accent)', borderLeft: '4px solid var(--accent)', paddingLeft: 10 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 12px', color: 'var(--text-main)', }}>
             他のデータ容量で探す
           </h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -196,7 +180,7 @@ export default async function DataTierPage({
                 href={`/smaho/data/${t.slug}`}
                 style={{
                   padding: '8px 14px', background: 'var(--bg-card)',
-                  border: '1px solid var(--border)', borderRadius: 999,
+                  border: '1px solid var(--border)', borderRadius: 8,
                   fontSize: 13, textDecoration: 'none', color: 'var(--text-main)',
                 }}
               >
@@ -213,15 +197,15 @@ export default async function DataTierPage({
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               padding: '14px 32px', minHeight: 52,
               background: 'var(--accent)', color: '#fff',
-              borderRadius: 12, textDecoration: 'none',
+              borderRadius: 10, textDecoration: 'none',
               fontSize: 16, fontWeight: 700,
-              boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)',
             }}
           >
-            🤖 AI診断で自分に合うプランを探す →
+            AI診断で自分に合うプランを探す →
           </Link>
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

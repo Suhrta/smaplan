@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import posts from '@/data/blog-posts.json';
 import { SiteHeader } from '../../components/SiteHeader';
+import { SiteFooter } from '../../components/SiteFooter';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { BlogPlanBox, isKaisenPost } from '../../components/BlogPlanBox';
 
@@ -154,7 +155,7 @@ function renderInline(text: string, keyPrefix: string) {
     nodes.push(
       <strong
         key={`${keyPrefix}-s-${idx++}`}
-        style={{ fontWeight: 700, color: 'var(--accent)' }}
+        style={{ fontWeight: 700, background: 'linear-gradient(transparent 62%, #ffe98a 62%)' }}
       >
         {m[1]}
       </strong>
@@ -209,7 +210,7 @@ function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: 
               color: 'var(--accent)',
               textDecoration: 'none',
             }}>
-              💡 {kaisen ? 'あなたのネット回線' : 'あなたのスマホ代'}、最適ですか？→ <span style={{ textDecoration: 'underline' }}>無料で診断する</span>
+              {kaisen ? 'あなたのネット回線' : 'あなたのスマホ代'}、最適ですか？→ <span style={{ textDecoration: 'underline' }}>無料で診断する</span>
             </Link>
           </div>
         );
@@ -234,7 +235,6 @@ function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: 
           style={{
             fontSize: 24, fontWeight: 800, lineHeight: 1.45,
             margin: '36px 0 18px', color: 'var(--text-main)',
-            borderLeft: '4px solid var(--accent)', paddingLeft: 14,
             scrollMarginTop: 16,
           }}
         >
@@ -380,7 +380,7 @@ export default async function BlogDetailPage({
             width: '100%',
             height: 'auto',
             aspectRatio: '1200 / 630',
-            borderRadius: 12,
+            borderRadius: 10,
             marginBottom: 20,
             background: 'var(--accent-light)',
           }}
@@ -399,8 +399,8 @@ export default async function BlogDetailPage({
             fontSize: 12, color: 'var(--text-muted)',
             marginBottom: 12,
           }}>
-            <span>📅 {formatDate(post.publishedAt)}</span>
-            <span>📖 約{minutes}分で読めます</span>
+            <span>{formatDate(post.publishedAt)}</span>
+            <span>約{minutes}分で読めます</span>
           </div>
           <p style={{
             fontSize: 14, color: 'var(--text-sub)', lineHeight: 1.7,
@@ -419,16 +419,16 @@ export default async function BlogDetailPage({
           <aside style={{
             background: 'var(--accent-light)',
             border: '1px solid var(--accent-border)',
-            borderRadius: 12,
+            borderRadius: 10,
             padding: '16px 20px',
             margin: '0 0 32px',
           }}>
             <div style={{
-              fontSize: 13, fontWeight: 700,
-              color: 'var(--accent)', marginBottom: 10,
+              fontSize: 14, fontWeight: 700,
+              color: 'var(--text-main)', marginBottom: 10,
               letterSpacing: '0.02em',
             }}>
-              📋 この記事でわかること
+              この記事でわかること
             </div>
             <ul style={{
               margin: 0, paddingLeft: 20,
@@ -461,9 +461,8 @@ export default async function BlogDetailPage({
         background: 'var(--accent)',
         color: '#fff',
         padding: '24px 22px',
-        borderRadius: 16,
+        borderRadius: 10,
         textAlign: 'center',
-        boxShadow: '0 6px 18px rgba(29, 78, 216, 0.25)',
       }}>
         <div style={{ fontSize: 14, fontWeight: 600, opacity: 0.9, marginBottom: 8 }}>
           自分にぴったりのプランは？
@@ -477,9 +476,8 @@ export default async function BlogDetailPage({
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             padding: '14px 28px', minHeight: 52,
             background: '#fff', color: 'var(--accent)',
-            borderRadius: 12, textDecoration: 'none',
+            borderRadius: 10, textDecoration: 'none',
             fontSize: 15, fontWeight: 800,
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
           }}
         >
           あなたに最適なプランを10問で診断 →
@@ -490,8 +488,7 @@ export default async function BlogDetailPage({
         <section style={{ marginTop: 40 }}>
           <h2 style={{
             fontSize: 18, fontWeight: 700, margin: '0 0 12px',
-            color: 'var(--accent)',
-            borderLeft: '4px solid var(--accent)', paddingLeft: 10,
+            color: 'var(--text-main)',
           }}>
             関連記事
           </h2>
@@ -503,7 +500,7 @@ export default async function BlogDetailPage({
                 style={{
                   display: 'block', padding: '12px 14px',
                   background: 'var(--bg-card)',
-                  border: '1px solid var(--border)', borderRadius: 12,
+                  border: '1px solid var(--border)', borderRadius: 10,
                   textDecoration: 'none', color: 'var(--text-main)',
                 }}
               >
@@ -530,6 +527,7 @@ export default async function BlogDetailPage({
         </Link>
       </div>
       </main>
+      <SiteFooter />
     </>
   );
 }
