@@ -8,12 +8,15 @@ import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { TrackedLink } from '../../components/TrackedLink';
+import { ProsCons } from '../../components/ProsCons';
 import { VerifiedNote } from '../../components/VerifiedNote';
 
 type Plan = (typeof plans)[number];
 type Content = {
   merits: string[];
+  merit_points?: string[];
   demerits: string[];
+  demerit_points?: string[];
   recommended_for: string[];
   summary: string;
 };
@@ -175,75 +178,8 @@ export default async function CarrierDetailPage({
         </p>
       </section>
 
-      <section style={{ marginBottom: 28 }}>
-        <h2 style={{
-          fontSize: 20, fontWeight: 700, margin: '0 0 14px',
-          color: 'var(--text-main)',
-        }}>
-          メリット
-        </h2>
-        <ul style={{
-          listStyle: 'none', padding: 0, margin: 0,
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border)', borderRadius: 10,
-          overflow: 'hidden',
-        }}>
-          {content.merits.map((m, i) => (
-            <li key={i} style={{
-              padding: '14px 16px',
-              borderBottom: i === content.merits.length - 1 ? 'none' : '1px solid var(--border)',
-              fontSize: 14, lineHeight: 1.75, color: 'var(--text-main)',
-              display: 'flex', gap: 12, alignItems: 'flex-start',
-            }}>
-              <span style={{
-                flexShrink: 0,
-                width: 24, height: 24, borderRadius: '50%',
-                background: 'var(--success-light)',
-                color: 'var(--success)',
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 13, fontWeight: 800,
-                marginTop: 1,
-              }}>✓</span>
-              <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{m}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section style={{ marginBottom: 28 }}>
-        <h2 style={{
-          fontSize: 20, fontWeight: 700, margin: '0 0 14px',
-          color: 'var(--text-main)',
-        }}>
-          デメリット
-        </h2>
-        <ul style={{
-          listStyle: 'none', padding: 0, margin: 0,
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border)', borderRadius: 10,
-          overflow: 'hidden',
-        }}>
-          {content.demerits.map((d, i) => (
-            <li key={i} style={{
-              padding: '14px 16px',
-              borderBottom: i === content.demerits.length - 1 ? 'none' : '1px solid var(--border)',
-              fontSize: 14, lineHeight: 1.75, color: 'var(--text-main)',
-              display: 'flex', gap: 12, alignItems: 'flex-start',
-            }}>
-              <span style={{
-                flexShrink: 0,
-                width: 24, height: 24, borderRadius: '50%',
-                background: 'var(--warning-light)',
-                color: 'var(--warning)',
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 13, fontWeight: 800,
-                marginTop: 1,
-              }}>!</span>
-              <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{d}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProsCons title="メリット" kind="merit" points={content.merit_points} details={content.merits} />
+      <ProsCons title="デメリット" kind="demerit" points={content.demerit_points} details={content.demerits} />
 
       <section style={{ marginBottom: 28 }}>
         <h2 style={{
