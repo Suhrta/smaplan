@@ -1,3 +1,4 @@
+import { YouTubeLite } from '../../components/YouTubeLite';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -77,7 +78,8 @@ type Block =
   | { kind: 'p'; text: string }
   | { kind: 'ul'; items: string[] }
   | { kind: 'ol'; items: string[] }
-  | { kind: 'blockquote'; text: string };
+  | { kind: 'blockquote'; text: string }
+  | { kind: 'video'; id: string; title: string; channel: string };
 
 function parseMarkdown(md: string): Block[] {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
@@ -94,6 +96,14 @@ function parseMarkdown(md: string): Block[] {
     const line = lines[i];
     if (line.trim() === '') {
       flushPara();
+      i++;
+      continue;
+    }
+    // 動画：@youtube 動画ID | 動画のタイトル | チャンネル名（公式チャンネルの動画だけを使う）
+    const yt = line.match(/^@youtube\s+([\w-]{11})\s*\|\s*(.+?)\s*\|\s*(.+?)\s*$/);
+    if (yt) {
+      flushPara();
+      blocks.push({ kind: 'video', id: yt[1], title: yt[2], channel: yt[3] });
       i++;
       continue;
     }
@@ -266,6 +276,10 @@ function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: 
           {renderInline(b.text, `p${i}`)}
         </p>
       );
+      return;
+    }
+    if (b.kind === 'video') {
+      out.push(<YouTubeLite key={i} id={b.id} title={b.title} channel={b.channel} slug={slug} />);
       return;
     }
     if (b.kind === 'blockquote') {
