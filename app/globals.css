@@ -162,7 +162,26 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(0);
 }
 
+/* Reveal：画面に入ったら子要素を順に出す（app/components/Reveal.tsx） */
+.rv.rv-wait:not(.rv-in) > * { opacity: 0; transform: translateY(14px); }
+.rv.rv-in > * {
+  opacity: 1; transform: none;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rv.rv-in > *:nth-child(2) { transition-delay: 60ms; }
+.rv.rv-in > *:nth-child(3) { transition-delay: 120ms; }
+.rv.rv-in > *:nth-child(4) { transition-delay: 180ms; }
+.rv.rv-in > *:nth-child(5) { transition-delay: 240ms; }
+.rv.rv-in > *:nth-child(n+6) { transition-delay: 300ms; }
+
+/* 料金差の横棒：Reveal で画面に入ったときに伸ばす */
+@keyframes rv-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rv-bar { transform-origin: left center; }
+.rv.rv-in .rv-bar { animation: rv-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+
 @media (prefers-reduced-motion: reduce) {
+  .rv-bar, .rv.rv-in .rv-bar { animation: none !important; transform: none !important; }
+  .rv.rv-wait > * { opacity: 1 !important; transform: none !important; }
   .anim-float-slow,
   .anim-float-med,
   .anim-float-fast,

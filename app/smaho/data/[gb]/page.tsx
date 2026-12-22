@@ -7,6 +7,7 @@ import { SiteFooter } from '../../../components/SiteFooter';
 import { Breadcrumb } from '../../../components/Breadcrumb';
 import { TrackedNextLink } from '../../../components/TrackedLink';
 import { VerifiedNote, oldestVerifiedAt } from '../../../components/VerifiedNote';
+import { Reveal } from '../../../components/Reveal';
 
 type Plan = MobilePlan;
 
@@ -69,6 +70,8 @@ export default async function DataTierPage({
   const tier = findTier(gb);
   if (!tier) notFound();
   const ranked = rankedPlans(tier);
+  const minCost = ranked[0]?.monthly_cost ?? 0;
+  const maxDiff = Math.max(1, ...ranked.map(p => p.monthly_cost - minCost));
   const others = DATA_TIERS.filter((t) => t.slug !== tier.slug);
 
   const itemListLd = {
@@ -116,9 +119,10 @@ export default async function DataTierPage({
         <div style={{ display: 'grid', gap: 10 }}>
           {ranked.map((p, i) => {
             const dataLabel = p.data_gb === 999 ? '無制限' : `${p.data_gb}GB`;
+            const diff = p.monthly_cost - minCost;
             return (
+              <Reveal key={p.id}>
               <TrackedNextLink
-                key={p.id}
                 href={`/carrier/${p.id}`}
                 event="select_plan"
                 params={{ plan_id: p.id, page_type: 'data_tier', tier: tier.slug, rank: i + 1 }}
@@ -151,6 +155,16 @@ export default async function DataTierPage({
                     <div style={{ fontSize: 11, color: 'var(--text-sub)' }}>{dataLabel}</div>
                   </div>
                 </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '2px 0 8px' }}>
+                  <div aria-hidden="true" style={{ flex: 1, height: 6, borderRadius: 3, background: diff > 0 ? 'var(--border)' : 'transparent', overflow: 'hidden' }}>
+                    {diff > 0 && (
+                      <div className="rv-bar" style={{ width: `${Math.max(4, (diff / maxDiff) * 100)}%`, height: '100%', borderRadius: 3, background: 'var(--accent)' }} />
+                    )}
+                  </div>
+                  <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: diff > 0 ? 'var(--text-sub)' : 'var(--accent)', fontVariantNumeric: 'tabular-nums' }}>
+                    {diff > 0 ? `1位より +${diff.toLocaleString()}円/月` : 'いちばん安い'}
+                  </span>
+                </div>
                 <div style={{ fontSize: 12, color: 'var(--text-sub)', lineHeight: 1.5 }}>{p.target}</div>
                 {p.monthly_cost_min_with_discounts && (
                   <div style={{ fontSize: 11, color: 'var(--text-sub)', lineHeight: 1.6, marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)' }}>
@@ -159,6 +173,7 @@ export default async function DataTierPage({
                   </div>
                 )}
               </TrackedNextLink>
+              </Reveal>
             );
           })}
         </div>

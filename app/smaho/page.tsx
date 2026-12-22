@@ -9,6 +9,7 @@ import { SiteHeader, LogoHeader } from '@/app/components/SiteHeader';
 import { SiteFooter } from '@/app/components/SiteFooter';
 import { DiagnoseLanding, type SavingExample } from '@/app/components/DiagnoseLanding';
 import { VerifiedNote, oldestVerifiedAt } from '@/app/components/VerifiedNote';
+import { CountUp } from '@/app/components/CountUp';
 import plansData from '@/data/plans.json';
 
 type Plan = {
@@ -575,7 +576,7 @@ export default function Home() {
             <div className="mb-2 rounded-2xl p-7 text-center text-white" style={{ background: '#cf3412' }}>
               <div className="mb-1.5 text-[13px] opacity-90">乗り換えたら</div>
               <div className="mb-1 text-4xl font-extrabold leading-[1.1]">
-                年間 {topSaving.toLocaleString()}円
+                年間 <CountUp value={topSaving} />円
               </div>
               <div className="text-lg font-bold">おトクに！</div>
             </div>

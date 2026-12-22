@@ -79,6 +79,8 @@ gtag('config', '${GA_ID}');`}
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1657546819928079"
           crossOrigin="anonymous"
         />
+        {/* JSが動かない環境では Reveal の隠し表示を解除する */}
+        <noscript dangerouslySetInnerHTML={{ __html: '<style>.rv.rv-wait>*{opacity:1!important;transform:none!important}</style>' }} />
       </head>
       <body>{children}</body>
     </html>

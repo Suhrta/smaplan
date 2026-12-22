@@ -4,6 +4,7 @@ import { HeroCut } from './components/HeroCut';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { Yen } from './components/Yen';
+import { Reveal } from './components/Reveal';
 import { TrackedNextLink } from './components/TrackedLink';
 import { formatVerifiedAt, oldestVerifiedAt, salesSuspendedNote } from './components/VerifiedNote';
 import { DATA_TIERS, rankedPlans } from '@/lib/dataTiers';
@@ -159,7 +160,7 @@ export default function PortalPage() {
         <section className={s.section} id="price">
           <div className={s.wrap}>
             <h2>いちばん安いのは？</h2>
-            <div className={s.picks}>
+            <Reveal className={s.picks}>
               {picks.map(({ tier, best }) => (
                 <TrackedNextLink key={tier.slug} href={`/smaho/data/${tier.slug}`} className={s.pick} event="home_tier_click" params={{ tier: tier.slug }}>
                   <span className={s.pickGb}>{tier.slug === 'unlimited' ? '使い放題' : tier.label}</span>
@@ -167,7 +168,7 @@ export default function PortalPage() {
                   <span className={s.pickName}>{best.carrier}</span>
                 </TrackedNextLink>
               ))}
-            </div>
+            </Reveal>
             <div className={s.chips}>
               {otherTiers.map(t => (
                 <TrackedNextLink key={t.slug} href={`/smaho/data/${t.slug}`} event="home_tier_click" params={{ tier: t.slug }}>{t.label}</TrackedNextLink>
@@ -187,7 +188,7 @@ export default function PortalPage() {
                   回線を無料診断
                 </TrackedNextLink>
               </div>
-              <div className={s.homes}>
+              <Reveal className={s.homes}>
                 {HOME_TYPES.map(h => (
                   <div key={h.id} className={s.homeType}>
                     <HomeIcon type={h.id} />
@@ -195,7 +196,7 @@ export default function PortalPage() {
                     <strong><Yen value={h.cost} /><small>円〜</small></strong>
                   </div>
                 ))}
-              </div>
+              </Reveal>
             </div>
             {linesVerified && <p className={s.note}>割引前の月額の最安。工事費や端末代は含みません。料金確認日：{linesVerified}</p>}
           </div>
