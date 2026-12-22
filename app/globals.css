@@ -174,13 +174,12 @@ h1, h2, h3, h4, h5, h6 {
 .rv.rv-in > *:nth-child(5) { transition-delay: 240ms; }
 .rv.rv-in > *:nth-child(n+6) { transition-delay: 300ms; }
 
-/* 料金差の横棒：Reveal で画面に入ったときに伸ばす */
-@keyframes rv-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.rv-bar { transform-origin: left center; }
-.rv.rv-in .rv-bar { animation: rv-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+/* 最安の札：Reveal で画面に入ったときにポンと出す */
+@keyframes rv-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.rv.rv-in .rv-pop { animation: rv-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv-bar, .rv.rv-in .rv-bar { animation: none !important; transform: none !important; }
+  .rv.rv-in .rv-pop { animation: none !important; }
   .rv.rv-wait > * { opacity: 1 !important; transform: none !important; }
   .anim-float-slow,
   .anim-float-med,

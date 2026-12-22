@@ -71,7 +71,6 @@ export default async function DataTierPage({
   if (!tier) notFound();
   const ranked = rankedPlans(tier);
   const minCost = ranked[0]?.monthly_cost ?? 0;
-  const maxDiff = Math.max(1, ...ranked.map(p => p.monthly_cost - minCost));
   const others = DATA_TIERS.filter((t) => t.slug !== tier.slug);
 
   const itemListLd = {
@@ -155,15 +154,16 @@ export default async function DataTierPage({
                     <div style={{ fontSize: 11, color: 'var(--text-sub)' }}>{dataLabel}</div>
                   </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '2px 0 8px' }}>
-                  <div aria-hidden="true" style={{ flex: 1, height: 6, borderRadius: 3, background: diff > 0 ? 'var(--border)' : 'transparent', overflow: 'hidden' }}>
-                    {diff > 0 && (
-                      <div className="rv-bar" style={{ width: `${Math.max(4, (diff / maxDiff) * 100)}%`, height: '100%', borderRadius: 3, background: 'var(--accent)' }} />
-                    )}
-                  </div>
-                  <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: diff > 0 ? 'var(--text-sub)' : 'var(--accent)', fontVariantNumeric: 'tabular-nums' }}>
-                    {diff > 0 ? `1位より +${diff.toLocaleString()}円/月` : 'いちばん安い'}
-                  </span>
+                <div style={{ margin: '0 0 6px' }}>
+                  {diff > 0 ? (
+                    <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-sub)', fontVariantNumeric: 'tabular-nums' }}>
+                      1位より +{diff.toLocaleString()}円/月
+                    </span>
+                  ) : (
+                    <span className="rv-pop" style={{ display: 'inline-block', padding: '2px 10px', borderRadius: 999, background: 'var(--accent)', color: '#fff', fontSize: 11, fontWeight: 800 }}>
+                      いちばん安い
+                    </span>
+                  )}
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--text-sub)', lineHeight: 1.5 }}>{p.target}</div>
                 {p.monthly_cost_min_with_discounts && (
