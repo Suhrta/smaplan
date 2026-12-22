@@ -325,6 +325,7 @@ export default async function BlogDetailPage({
 
   const imageSrc = getImageSrc(post);
   const getCategory = (s: string) => {
+    if (hasTriage(s)) return 'wifi';
     if (/hikari|home-router|internet|kaisen/.test(s)) return 'kaisen';
     if (/carrier|ahamo|linemo|uq|ymobile|docomo|sim|mnp|family|switch|new-life/.test(s)) return 'smaho';
     return 'other';
