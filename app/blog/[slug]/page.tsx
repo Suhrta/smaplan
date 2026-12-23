@@ -1,4 +1,5 @@
 import { TrackedLink } from '../../components/TrackedLink';
+import cmp from '../../components/blogcmp.module.css';
 import { YouTubeLite } from '../../components/YouTubeLite';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -78,6 +79,7 @@ type Block =
   | { kind: 'h3'; text: string }
   | { kind: 'p'; text: string }
   | { kind: 'ul'; items: string[] }
+  | { kind: 'compare'; items: { name: string; text: string }[] }
   | { kind: 'ol'; items: string[] }
   | { kind: 'blockquote'; text: string }
   | { kind: 'video'; id: string; title: string; channel: string }
@@ -153,7 +155,14 @@ function parseMarkdown(md: string): Block[] {
         items.push(lines[i].slice(2).trim());
         i++;
       }
-      blocks.push({ kind: 'ul', items });
+      // 全項目が「**名前**：説明」の箇条書きは、名前と説明を分けた比べやすい一覧にする
+      // （注意書きが隠れないよう、説明は折りたたまずに全部出す）
+      const pairs = items.map(t => t.match(/^\*\*(.+?)\*\*[：:]\s*(.+)$/));
+      if (items.length >= 2 && pairs.every(Boolean)) {
+        blocks.push({ kind: 'compare', items: pairs.map(m => ({ name: m![1], text: m![2] })) });
+      } else {
+        blocks.push({ kind: 'ul', items });
+      }
       continue;
     }
     if (/^\d+\.\s/.test(line)) {
@@ -365,6 +374,21 @@ function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: 
       );
       return;
     }
+    if (b.kind === 'compare') {
+      out.push(
+        <ul key={i} className={cmp.list}>
+          {b.items.map((it, j) => (
+            <li key={j} className={cmp.item}>
+              <div className={cmp.row}>
+                <span className={cmp.name}>{it.name}</span>
+                <span className={cmp.lead}>{renderInline(it.text, `cl${i}-${j}`)}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      );
+      return;
+    }
     if (b.kind === 'ul') {
       out.push(
         <ul key={i}>
@@ -402,6 +426,7 @@ export default async function BlogDetailPage({
   const showToc = h2List.length >= 2;
   const midCtaH2Index = h2List.length >= 3 ? 2 : 0;
   const minutes = readingMinutes(post.content);
+  const conclusion = (post as { conclusion?: string[] }).conclusion;
   const updatedAt = (post as Post & { updatedAt?: string }).updatedAt;
 
   const imageSrc = getImageSrc(post);
@@ -499,6 +524,15 @@ export default async function BlogDetailPage({
             をご確認ください。
           </p>
         </header>
+
+        {conclusion && conclusion.length > 0 && (
+          <section className={cmp.concl} aria-label="結論">
+            <span className={cmp.conclLabel}>結論</span>
+            <ul className={cmp.conclList}>
+              {conclusion.map((c, j) => <li key={j}>{c}</li>)}
+            </ul>
+          </section>
+        )}
 
         <WifiTriage slug={slug} />
 
