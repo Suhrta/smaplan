@@ -184,12 +184,22 @@ function parseMarkdown(md: string): Block[] {
 
 function renderInline(text: string, keyPrefix: string) {
   const nodes: React.ReactNode[] = [];
-  const re = /\*\*(.+?)\*\*/g;
+  // **太字** と [文言](/blog/...) または [文言](https://...) のリンク
+  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let idx = 0;
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) nodes.push(text.slice(last, m.index));
+    if (m[2]) {
+      const href = m[3];
+      const linkStyle = { color: 'var(--accent)', fontWeight: 700, textDecoration: 'underline' } as const;
+      nodes.push(href.startsWith('/')
+        ? <Link key={`${keyPrefix}-l-${idx++}`} href={href} style={linkStyle}>{m[2]}</Link>
+        : <a key={`${keyPrefix}-l-${idx++}`} href={href} target="_blank" rel="noopener" style={linkStyle}>{m[2]}</a>);
+      last = m.index + m[0].length;
+      continue;
+    }
     nodes.push(
       <strong
         key={`${keyPrefix}-s-${idx++}`}
