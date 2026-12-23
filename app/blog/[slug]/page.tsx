@@ -471,7 +471,8 @@ export default async function BlogDetailPage({
       '@type': 'WebPage',
       '@id': `https://smaplan.com/blog/${post.slug}`,
     },
-    image: 'https://smaplan.com/og-image.png',
+    // 記事ごとのPNGがあればそれを、なければサイト共通の画像を使う（SVGの共通画像は避ける）
+    image: imageSrc.endsWith('.png') ? `https://smaplan.com${imageSrc}` : 'https://smaplan.com/og-image.png',
   };
 
   return (
@@ -490,23 +491,7 @@ export default async function BlogDetailPage({
       ]} />
 
       <article>
-        <img
-          src={imageSrc}
-          alt={post.title}
-          width={1200}
-          height={630}
-          style={{
-            display: 'block',
-            width: '100%',
-            height: 'auto',
-            aspectRatio: '1200 / 630',
-            borderRadius: 10,
-            marginBottom: 20,
-            background: 'var(--accent-light)',
-          }}
-          loading="eager"
-          decoding="async"
-        />
+        {/* タイトルと同じ文字の画像は本文を押し下げるだけなので出さない。画像は共有カード（OGP）と構造化データにだけ使う */}
         <header style={{ marginBottom: 24 }}>
           <h1 style={{
             fontSize: 26, fontWeight: 800, lineHeight: 1.45,
