@@ -10,7 +10,7 @@ const SYMPTOMS: { slug: string; lead: string; rest: string }[] = [
   { slug: 'wifi-trouble-slow-night', lead: '夜だけ', rest: '遅い' },
   { slug: 'wifi-trouble-router-lamp', lead: 'ランプ', rest: 'がいつもと違う' },
 ];
-const EXTRA = ['wifi-trouble-fix', 'wifi-trouble-softbank', 'hikari-slow-reasons', 'hikari-speed-improve'];
+const EXTRA = ['wifi-trouble-fix', 'wifi-trouble-softbank', 'wifi-trouble-docomo', 'wifi-trouble-au', 'hikari-slow-reasons', 'hikari-speed-improve'];
 
 export function hasTriage(slug: string): boolean {
   return EXTRA.includes(slug) || SYMPTOMS.some(x => x.slug === slug);
