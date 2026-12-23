@@ -1,3 +1,4 @@
+import { TrackedLink } from '../../components/TrackedLink';
 import { YouTubeLite } from '../../components/YouTubeLite';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -79,7 +80,8 @@ type Block =
   | { kind: 'ul'; items: string[] }
   | { kind: 'ol'; items: string[] }
   | { kind: 'blockquote'; text: string }
-  | { kind: 'video'; id: string; title: string; channel: string };
+  | { kind: 'video'; id: string; title: string; channel: string }
+  | { kind: 'shop'; title: string; text: string; links: { label: string; href: string }[] };
 
 function parseMarkdown(md: string): Block[] {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
@@ -106,6 +108,21 @@ function parseMarkdown(md: string): Block[] {
       blocks.push({ kind: 'video', id: yt[1], title: yt[2], channel: yt[3] });
       i++;
       continue;
+    }
+    // 買い物リンク：@shop 見出し | 説明 | ボタンの文言 > 広告リンクURL | ボタンの文言 > URL …
+    // 最初のボタンを目立たせ、残りは条件別の小さいボタンにする。どのボタンにも（PR）を付けて出す
+    if (line.startsWith('@shop ')) {
+      const parts = line.slice(6).split(' | ').map(t => t.trim());
+      const links = parts.slice(2).map(t => {
+        const m = t.match(/^(.+?)\s*>\s*(https:\/\/\S+)$/);
+        return m ? { label: m[1], href: m[2] } : null;
+      });
+      if (parts.length >= 3 && links.every(Boolean)) {
+        flushPara();
+        blocks.push({ kind: 'shop', title: parts[0], text: parts[1], links: links as { label: string; href: string }[] });
+        i++;
+        continue;
+      }
     }
     if (line.startsWith('### ')) {
       flushPara();
@@ -280,6 +297,56 @@ function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: 
     }
     if (b.kind === 'video') {
       out.push(<YouTubeLite key={i} id={b.id} title={b.title} channel={b.channel} slug={slug} />);
+      return;
+    }
+    if (b.kind === 'shop') {
+      const [main, ...subs] = b.links;
+      const btn = {
+        display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' as const,
+        minHeight: 44, padding: '6px 10px', borderRadius: 8, fontWeight: 700, textDecoration: 'none',
+      };
+      out.push(
+        <aside key={i} style={{
+          border: '1px solid var(--border)', borderRadius: 10, padding: '14px 16px',
+          margin: '0 0 28px', background: 'var(--bg-soft)',
+        }}>
+          <p style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: 'var(--text-main)' }}>{b.title}</p>
+          <p style={{ fontSize: 13, lineHeight: 1.7, margin: '0 0 12px', color: 'var(--text-muted)' }}>{b.text}</p>
+          <TrackedLink
+            href={main.href}
+            target="_blank"
+            rel="nofollow noopener sponsored"
+            event="shop_click"
+            params={{ blog_slug: slug, label: main.label, position: 1 }}
+            style={{ ...btn, background: 'var(--accent)', color: '#fff', fontSize: 14 }}
+          >
+            {main.label} →（PR）
+          </TrackedLink>
+          {subs.length > 0 && (
+            <>
+              <p style={{ fontSize: 12, fontWeight: 700, margin: '12px 0 6px', color: 'var(--text-sub)' }}>条件で絞って探す</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {subs.map((l, j) => (
+                  <TrackedLink
+                    key={j}
+                    href={l.href}
+                    target="_blank"
+                    rel="nofollow noopener sponsored"
+                    event="shop_click"
+                    params={{ blog_slug: slug, label: l.label, position: j + 2 }}
+                    style={{
+                      ...btn, flex: '1 1 140px', fontSize: 13, background: '#fff',
+                      color: 'var(--accent)', border: '1px solid var(--accent)',
+                    }}
+                  >
+                    {l.label}<span style={{ fontSize: 11, fontWeight: 400, marginLeft: 2 }}>（PR）</span>
+                  </TrackedLink>
+                ))}
+              </div>
+            </>
+          )}
+        </aside>
+      );
       return;
     }
     if (b.kind === 'blockquote') {
