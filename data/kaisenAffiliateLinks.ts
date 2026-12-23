@@ -34,10 +34,12 @@ const kaisenAffiliateLinks: Record<string, AffiliateEntry> = {
     link: "https://px.a8.net/svt/ejp?a8mat=4B1OTT+AZXA2A+2VMU+67Z9T",
     impression: "https://www18.a8.net/0.gif?a8mat=4B1OTT+AZXA2A+2VMU+67Z9T",
   },
-  // gmobb_hikari は A8 で「GMOとくとくBB光」のリンクを取得し直すまで公式リンクを使う。
-  // 以前のリンク（a8mat=4B1OTT+B8US4Y+50+3H48S2）は、フレッツ光利用者向けの
-  // 「プロバイダー乗り換え」ページに飛ぶ別商品だった（2026-12-22 確認）
-  // a8mat=4B1OTT+B8US4Y+50+3HQ3TD は GMOとくとくBB WiMAX のページに飛ぶため、光回線には使わない
+  // GMOとくとくBB光の公式LP（gmobb.jp/lp/gmohikari/、料金確認ページと同じ）に飛ぶことを 2026-12-23 に確認
+  // 旧リンク 4B1OTT+B8US4Y+50+3H48S2 はプロバイダー乗り換え、+3HQ3TD は WiMAX のページで別商品
+  gmobb_hikari: {
+    link: "https://px.a8.net/svt/ejp?a8mat=4BIWS8+6DTCAA+50+6MM3TU",
+    impression: "https://www15.a8.net/0.gif?a8mat=4BIWS8+6DTCAA+50+6MM3TU",
+  },
   biglobe_hikari: {
     link: "https://px.a8.net/svt/ejp?a8mat=4B1OTT+AWCOFM+3HKU+1BNYOX",
     impression: "https://www10.a8.net/0.gif?a8mat=4B1OTT+AWCOFM+3HKU+1BNYOX",
