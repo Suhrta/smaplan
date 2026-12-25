@@ -55,7 +55,7 @@
 
 /* 名前で選ぶ */
 .names { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; margin-top: 20px; }
-.names a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.4; text-decoration: none; }
+.names :is(a, span) { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.4; text-decoration: none; }
 .names a:hover { color: var(--shu); }
 .section .h2s { font-size: 24px; }
 
