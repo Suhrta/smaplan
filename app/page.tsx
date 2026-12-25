@@ -11,16 +11,19 @@ import { DATA_TIERS, rankedPlans } from '@/lib/dataTiers';
 import plans from '@/data/plans.json';
 import kaisenPlans from '@/data/kaisen-plans.json';
 import kaisenContents from '@/data/kaisen-contents.json';
+import { HIKARI_ROWS } from '@/data/hikariRecommend';
 import s from './home.module.css';
+
+const COUNT_LABEL = `スマホ${plans.length}プランとネット回線${kaisenPlans.length}サービス`;
 
 export const metadata: Metadata = {
   title: 'スマートプラン｜スマホ料金・ネット回線をAIが無料診断【2026年】',
   description:
-    'スマホ料金もネット回線も、10問の質問に答えるだけでAIが最適プランを診断。全34プランから年間いくら節約できるかわかります。完全無料・登録不要・約1分で結果表示。',
+    `スマホ料金もネット回線も、10問の質問に答えるだけでAIが最適プランを診断。${COUNT_LABEL}から年間いくら節約できるかわかります。完全無料・登録不要・約1分で結果表示。`,
   openGraph: {
     title: 'スマートプラン｜スマホ料金・ネット回線をAIが無料診断【2026年】',
     description:
-      '10問でAIが最適なスマホ・ネット回線プランを診断。全34プランから年間の節約額がわかります。',
+      `10問でAIが最適なスマホ・ネット回線プランを診断。${COUNT_LABEL}から年間の節約額がわかります。`,
     url: 'https://smaplan.com',
     siteName: 'スマートプラン',
     locale: 'ja_JP',
@@ -100,8 +103,14 @@ const HOME_TYPES = [
 const brands = plans
   .map(p => ({ id: p.id, name: p.carrier.replace(/（.*/, '') }))
   .filter((b, i, all) => all.findIndex(x => x.name === b.name) === i);
-// 実ページがある回線プランのみリンク（404防止）
-const lines = kaisenPlans.filter(p => p.id in kaisenContents);
+// 比較対象の回線をすべて出す（件数の表記とそろえる）。リンクは実ページがあるものだけ（404防止）。
+// 詳細ページがなくても光回線おすすめページに載っている回線は、その行へ送る
+const hikariRowIds = new Set(HIKARI_ROWS.map(r => r.id));
+const lines = kaisenPlans.map(p => ({
+  id: p.id,
+  name: p.name,
+  href: p.id in kaisenContents ? `/kaisen/${p.id}` : hikariRowIds.has(p.id) ? `/hikari#${p.id}` : null,
+}));
 
 function HomeIcon({ type }: { type: (typeof HOME_TYPES)[number]['id'] }) {
   return (
@@ -213,10 +222,11 @@ export default function PortalPage() {
 
         <section className={s.section}>
           <div className={s.wrap}>
-            <h2 className={s.h2s}>回線を名前で選ぶ</h2>
+            <h2 className={s.h2s}>回線を名前で選ぶ（全{lines.length}サービス）</h2>
             <div className={s.names}>
-              {lines.map(p => <Link key={p.id} href={`/kaisen/${p.id}`}>{p.name}</Link>)}
+              {lines.map(p => (p.href ? <Link key={p.id} href={p.href}>{p.name}</Link> : <span key={p.id}>{p.name}</span>))}
             </div>
+            <Link href="/hikari" className={`${s.btn} ${s.wide}`}>光回線のおすすめを比べる</Link>
           </div>
         </section>
 

@@ -14,6 +14,7 @@ export function SiteFooter() {
           <Link href="/carriers">スマホ料金プラン一覧</Link>
           <Link href="/smaho">スマホ診断</Link>
           <Link href="/kaisen">回線診断</Link>
+          <Link href="/hikari">光回線おすすめ</Link>
           <Link href="/blog">ブログ</Link>
         </nav>
         <nav aria-label="サイトについて">

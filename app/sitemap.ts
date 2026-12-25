@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import plans from '@/data/plans.json';
 import kaisenPlans from '@/data/kaisen-plans.json';
 import kaisenContents from '@/data/kaisen-contents.json';
+import { HIKARI_UPDATED_AT } from '@/data/hikariRecommend';
 import posts from '@/data/blog-posts.json';
 
 const baseUrl = 'https://smaplan.com';
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/smaho`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/kaisen`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/hikari`, lastModified: new Date(HIKARI_UPDATED_AT), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/carriers`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/legal/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
