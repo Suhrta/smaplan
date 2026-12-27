@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { takeDiagnoseFrom } from '../components/DiagnoseLink';
 import Link from 'next/link';
-import { getLink, getImpression, isAffiliate } from '@/data/affiliateLinks';
+import { getLink, getImpression, getMobileCta, isAffiliate } from '@/data/affiliateLinks';
 import { track } from '@/lib/analytics';
 import { SiteHeader, LogoHeader } from '@/app/components/SiteHeader';
 import { SiteFooter } from '@/app/components/SiteFooter';
@@ -733,8 +733,13 @@ export default function Home() {
                     }`}
                     style={isTop ? { background: '#cf3412', minHeight: 48 } : { minHeight: 48 }}
                   >
-                    {isAffiliate(rec.affiliate_key) ? `${rec.carrier.replace(/（.*?）/g, "")}の申込ページへ →（PR）` : '詳細を見る →'}
+                    {isAffiliate(rec.affiliate_key)
+                      ? `${getMobileCta(rec.affiliate_key).note ? getMobileCta(rec.affiliate_key).label : `${rec.carrier.replace(/（.*?）/g, "")}の申込ページへ`} →（PR）`
+                      : '詳細を見る →'}
                   </a>
+                  {getMobileCta(rec.affiliate_key).note && (
+                    <p className="mt-2 text-[11px] leading-relaxed text-[#6b717b]">{getMobileCta(rec.affiliate_key).note}</p>
+                  )}
                   {getImpression(rec.affiliate_key) && (
                     <img src={getImpression(rec.affiliate_key)!} width={1} height={1} alt="" className="pointer-events-none absolute opacity-0" />
                   )}

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import mobilePlans from '@/data/plans.json';
 import kaisenPlans from '@/data/kaisen-plans.json';
 import kaisenContents from '@/data/kaisen-contents.json';
-import { getLink, getImpression, isAffiliate } from '@/data/affiliateLinks';
+import { getLink, getImpression, getMobileCta, isAffiliate } from '@/data/affiliateLinks';
 import {
   getKaisenCta, getKaisenImpression, getKaisenLink, isKaisenAffiliate,
 } from '@/data/kaisenAffiliateLinks';
@@ -116,7 +116,7 @@ function mobileRow(id: string): Row | null {
     priceNote: null,
     detailHref: `/carrier/${id}`,
     cta: isAffiliate(id)
-      ? { href: getLink(id), label: '公式サイトへ', note: null, impression: getImpression(id) }
+      ? { href: getLink(id), ...getMobileCta(id), impression: getImpression(id) }
       : null,
     suspended: null,
     verifiedAt: p.verified_at,
