@@ -118,12 +118,12 @@
     "smartphone_discount": [],
     "smartphone_discount_amount": "なし",
     "cashback": "キャッシュバックあり",
-    "contract_period": "契約期間なし",
-    "features": ["フレッツ光コラボ", "高性能Wi-Fiルーター無料", "契約期間・違約金なし"],
+    "contract_period": "36か月（違約金なし。工事費の残りは請求）",
+    "features": ["フレッツ光コラボ", "高性能Wi-Fiルーター無料", "解約違約金なし"],
     "target": "格安SIMユーザー、コスパ重視",
     "notes": "セット割がない分、基本料金が安い。どのスマホでもOK",
     "source_url": "https://gmobb.jp/lp/gmohikari/",
-    "verified_at": "2026-12-22"
+    "verified_at": "2026-12-27"
   },
   {
     "id": "biglobe_hikari",
