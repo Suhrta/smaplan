@@ -12,6 +12,8 @@ import plans from '@/data/plans.json';
 import kaisenPlans from '@/data/kaisen-plans.json';
 import kaisenContents from '@/data/kaisen-contents.json';
 import { HIKARI_ROWS } from '@/data/hikariRecommend';
+import { BrandBadge } from './components/BrandBadge';
+import { CarrierMapMini } from './components/HikariVisuals';
 import s from './home.module.css';
 
 const COUNT_LABEL = `スマホ${plans.length}プランとネット回線${kaisenPlans.length}サービス`;
@@ -215,8 +217,16 @@ export default function PortalPage() {
           <div className={s.wrap}>
             <h2 className={s.h2s}>スマホを名前で選ぶ</h2>
             <div className={s.names}>
-              {brands.map(b => <Link key={b.id} href={`/carrier/${b.id}`}>{b.name}</Link>)}
+              {brands.map(b => <Link key={b.id} href={`/carrier/${b.id}`}><BrandBadge name={b.name} /></Link>)}
             </div>
+          </div>
+        </section>
+
+        <section className={s.section} id="carrier-map">
+          <div className={s.wrap}>
+            <h2 className={s.h2s}>スマホに合う光回線</h2>
+            <CarrierMapMini />
+            <p className={s.note}>セット割と実質月額から1社に絞っています。押すと理由と申し込み先が見られます。</p>
           </div>
         </section>
 
@@ -224,7 +234,9 @@ export default function PortalPage() {
           <div className={s.wrap}>
             <h2 className={s.h2s}>回線を名前で選ぶ（全{lines.length}サービス）</h2>
             <div className={s.names}>
-              {lines.map(p => (p.href ? <Link key={p.id} href={p.href}>{p.name}</Link> : <span key={p.id}>{p.name}</span>))}
+              {lines.map(p => (p.href
+                ? <Link key={p.id} href={p.href}><BrandBadge name={p.name} /></Link>
+                : <span key={p.id}><BrandBadge name={p.name} /></span>))}
             </div>
             <Link href="/hikari" className={`${s.btn} ${s.wide}`}>光回線のおすすめを比べる</Link>
           </div>

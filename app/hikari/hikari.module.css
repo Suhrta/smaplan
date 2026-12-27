@@ -12,6 +12,7 @@
 
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li { padding-top: 14px; border-top: 3px solid var(--ink); counter-increment: step; }
+.steps svg { display: block; width: 44px; height: 44px; margin-bottom: 8px; }
 .steps strong { display: block; font-size: 18px; line-height: 1.5; }
 .steps strong::before { content: counter(step) '. '; color: var(--shu); }
 .steps span { display: block; margin-top: 6px; color: var(--text-sub); font-size: 15px; line-height: 1.8; }
@@ -27,7 +28,6 @@
 .price th:first-child { position: sticky; left: 0; z-index: 1; width: 132px; background: #fff; }
 .price thead th:first-child { background: var(--paper); }
 .eff { font-size: 20px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pick { font-size: 16px; font-weight: 800; }
 
 .offers { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .offers li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 8px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 110px; }
@@ -49,8 +49,6 @@
   .steps { grid-template-columns: 1fr; }
   .offers li { grid-template-columns: 1fr; }
   .price th:first-child { width: 108px; }
-  .carrier thead { display: none; }
-  .carrier tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .carrier tr:last-child { border-bottom: 0; }
-  .carrier th, .carrier td { display: block; padding: 2px 0; border: 0; }
+  .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; }
+  .steps svg { grid-row: span 2; margin-bottom: 0; }
 }

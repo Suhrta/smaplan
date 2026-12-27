@@ -54,9 +54,12 @@
 .homeType strong small { font-size: 13px; letter-spacing: 0; }
 
 /* 名前で選ぶ */
-.names { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; margin-top: 20px; }
-.names :is(a, span) { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.4; text-decoration: none; }
-.names a:hover { color: var(--shu); }
+.names { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.names > :is(a, span) { display: inline-flex; max-width: 100%; border-radius: 999px; text-decoration: none; }
+.names > a:hover > span { border-color: var(--shu); color: var(--shu); }
+.names > a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.names > span > span { color: var(--text-muted); }
+.names > :is(a, span) > span { min-height: 40px; }
 .section .h2s { font-size: 24px; }
 
 .faq { margin-top: 20px; border-top: 1px solid var(--rule); }
@@ -89,5 +92,4 @@
   .netText h2 { order: 1; } .homes { order: 2; gap: 8px; } .netText .btn { order: 3; margin-top: 0; }
   .homeType strong { font-size: 23px; }
   .homeType b { font-size: 13px; }
-  .names { grid-template-columns: 1fr 1fr; }
 }

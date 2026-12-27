@@ -5,16 +5,17 @@ import { SiteFooter } from '../components/SiteFooter';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { TrackedLink } from '../components/TrackedLink';
 import { formatVerifiedAt } from '../components/VerifiedNote';
+import { CarrierMap, FeatureIcon, FeatureMap } from '../components/HikariVisuals';
 import { getKaisenCta, getKaisenImpression, getKaisenLink, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
 import {
-  CARRIER_PICKS, EFFECTIVE_MONTHS, HIKARI_ROWS, HIKARI_UPDATED_AT, feeLabel, sortedRows, type HomeType,
+  EFFECTIVE_MONTHS, HIKARI_ROWS, HIKARI_UPDATED_AT, feeLabel, sortedRows, type HomeType,
 } from '@/data/hikariRecommend';
 import s from './hikari.module.css';
 
 const URL = 'https://smaplan.com/hikari';
 const TITLE = '光回線おすすめ比較｜スマホ別に1社へ絞る選び方【2026年12月】';
 const DESCRIPTION =
-  '光回線をスマホ別に1社まで絞れる対応表と、工事費・月額・キャッシュバック・セット割・実質月額の比較表。戸建てとマンションを分け、公式ページで確認した料金と計算条件を載せています。';
+  '光回線をスマホ別に1社まで絞れる対応図と、工事費・月額・キャッシュバック・セット割・実質月額の比較表。戸建てとマンションを分け、公式ページで確認した料金と計算条件を載せています。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | スマートプラン`,
@@ -25,7 +26,6 @@ export const metadata: Metadata = {
 };
 
 const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`;
-const nameOf = (id: string) => HIKARI_ROWS.find(r => r.id === id)!.name;
 const effectiveOf = (type: HomeType, id: string) => sortedRows(type).find(x => x.row.id === id)!.effective!;
 const updated = formatVerifiedAt(HIKARI_UPDATED_AT);
 
@@ -99,29 +99,20 @@ export default function HikariPage() {
         </section>
         <p className={s.note}>実質月額は{EFFECTIVE_MONTHS}か月使った場合の1か月あたりの負担です。<a href="#conditions">計算条件</a></p>
 
+        <h2 id="features">特徴で見る光回線</h2>
+        <p className={s.note}>社名を押すと、その回線の申し込み先へ移動します。料金の比較表と同じデータから選んでいます。</p>
+        <FeatureMap />
+
         <h2>選び方は3ステップ</h2>
         <ol className={s.steps}>
-          <li><strong>スマホで1社に絞る</strong><span>下の対応表で、自分のスマホの行を見ます。家族の台数が多いほど、セット割の差が大きくなります。</span></li>
-          <li><strong>住所で使えるか調べる</strong><span>eo光、NURO光、auひかりは使える地域や建物が限られます。申し込み先のエリア検索で確かめます。</span></li>
-          <li><strong>実質月額と条件を見る</strong><span>工事費の割引は途中で解約すると止まり、残りの工事費を請求されます。住む予定の年数と契約期間を比べます。</span></li>
+          <li><FeatureIcon type="phone" /><strong>スマホで1社に絞る</strong><span>下の対応図で、自分のスマホを探します。家族の台数が多いほど、セット割の差が大きくなります。</span></li>
+          <li><FeatureIcon type="search" /><strong>住所で使えるか調べる</strong><span>eo光、NURO光、auひかりは使える地域や建物が限られます。申し込み先のエリア検索で確かめます。</span></li>
+          <li><FeatureIcon type="yen" /><strong>実質月額と条件を見る</strong><span>工事費の割引は途中で解約すると止まり、残りの工事費を請求されます。住む予定の年数と契約期間を比べます。</span></li>
         </ol>
 
-        <h2 id="carrier">スマホ別のおすすめ対応表</h2>
-        <div className={s.scroll}>
-          <table className={`${s.table} ${s.carrier}`}>
-            <thead><tr><th scope="col">使っているスマホ</th><th scope="col">選ぶ回線</th><th scope="col">理由</th></tr></thead>
-            <tbody>
-              {CARRIER_PICKS.map(c => (
-                <tr key={c.carrier}>
-                  <th scope="row">{c.carrier}</th>
-                  <td className={s.pick}><a href={`#${c.pickId}`}>{nameOf(c.pickId)}</a></td>
-                  <td>{c.reason}{c.alt && <small>{c.alt}</small>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className={s.note}>セット割の額はスマホの料金プランで変わります。au・UQモバイルとソフトバンク・ワイモバイルは、光電話などの有料オプションが条件です。</p>
+        <h2 id="carrier">スマホ別のおすすめ対応図</h2>
+        <CarrierMap pageType="hikari_recommend" />
+        <p className={s.note}>セット割の額はスマホの料金プランで変わります。au・UQモバイルとソフトバンク・ワイモバイルは、光電話などの有料オプションが条件です。（PR）は広告リンクです。</p>
 
         <h2 id="house">戸建ての料金比較</h2>
         <PriceTable type="house" label="戸建て" />
