@@ -11,7 +11,7 @@ import { DATA_TIERS, rankedPlans } from '@/lib/dataTiers';
 import plans from '@/data/plans.json';
 import kaisenPlans from '@/data/kaisen-plans.json';
 import kaisenContents from '@/data/kaisen-contents.json';
-import { HIKARI_ROWS } from '@/data/hikariRecommend';
+import { EFFECTIVE_MONTHS, HIKARI_ROWS } from '@/data/hikariRecommend';
 import { BrandBadge } from './components/BrandBadge';
 import { CarrierMapMini } from './components/HikariVisuals';
 import s from './home.module.css';
@@ -226,7 +226,7 @@ export default function PortalPage() {
           <div className={s.wrap}>
             <h2 className={s.h2s}>スマホに合う光回線</h2>
             <CarrierMapMini />
-            <p className={s.note}>セット割と実質月額から1社に絞っています。押すと理由と申し込み先が見られます。</p>
+            <p className={s.note}>セット割と実質月額から1社に絞っています。実質月額は{EFFECTIVE_MONTHS}か月使った場合の1か月あたりの負担です（工事費の割引と、条件なしの特典を含む）。</p>
           </div>
         </section>
 

@@ -17,8 +17,9 @@
 .mapRow { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.4fr); align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; }
 .caption { display: block; margin-bottom: 6px; color: #5b616b; font-size: 12px; font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.arrow { display: flex; justify-content: center; color: var(--shu); }
-.arrow svg { width: 28px; height: 28px; }
+.nara { display: inline-flex; align-items: center; justify-content: center; color: var(--shu); font-size: 15px; font-weight: 800; white-space: nowrap; }
+.price { display: block; margin-top: 8px; color: var(--text-sub); font-size: 12px; line-height: 1.6; }
+.price b { margin-left: 3px; color: var(--ink); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .to p { margin: 8px 0 0 !important; font-size: 14px !important; line-height: 1.7 !important; }
 .to small { display: block; margin-top: 2px; color: #5b616b; font-size: 12px; line-height: 1.6; }
 .cta { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 10px; padding: 8px 14px; border-radius: 8px; background: var(--shu); color: #fff !important; font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; }
@@ -27,13 +28,19 @@
 
 /* トップページ用の縮小版 */
 .mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
-.miniRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; height: 100%; padding: 12px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; color: var(--ink); text-decoration: none; }
+.miniRow { display: flex; flex-direction: column; height: 100%; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; color: var(--ink); text-decoration: none; }
 .miniRow:hover { border-color: var(--shu); }
-.miniArrow { color: var(--shu); font-weight: 800; }
+.miniRow:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.miniPair { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; }
+.miniSide { display: flex; flex-direction: column; }
+.miniPair .nara { padding-bottom: 6px; }
+.reason { display: block; margin-top: 4px; color: var(--text-sub); font-size: 13px; line-height: 1.6; }
+.more { align-self: flex-end; display: inline-flex; align-items: center; min-height: 36px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--shu); border-radius: 999px; color: var(--shu); font-size: 13px; font-weight: 700; }
+.miniRow:hover .more { background: var(--shu); color: #fff; }
 
 @media (max-width: 680px) {
   .features { grid-template-columns: 1fr; }
   .mapRow { grid-template-columns: 1fr; gap: 6px; }
-  .arrow { justify-content: flex-start; padding-left: 8px; transform: rotate(90deg); width: 28px; }
+  .mapRow > .nara { justify-content: flex-start; }
   .mini { grid-template-columns: 1fr; }
 }

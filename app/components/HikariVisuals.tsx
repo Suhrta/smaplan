@@ -1,10 +1,26 @@
 import { BrandBadge } from './BrandBadge';
 import { TrackedLink, TrackedNextLink } from './TrackedLink';
 import { getKaisenCta, getKaisenLink, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
-import { CARRIER_PICKS, HIKARI_FEATURES, HIKARI_ROWS, type HikariFeature } from '@/data/hikariRecommend';
+import { CARRIER_PICKS, HIKARI_FEATURES, HIKARI_ROWS, effectiveMonthly, type HikariFeature } from '@/data/hikariRecommend';
 import s from './hikarivisuals.module.css';
 
 const nameOf = (id: string) => HIKARI_ROWS.find(r => r.id === id)!.name;
+const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`;
+
+// おすすめ回線の実質月額（料金データから計算。計算できない住まいの種類は出さない）
+function EffectivePrice({ id }: { id: string }) {
+  const row = HIKARI_ROWS.find(r => r.id === id)!;
+  const items = ([['house', '戸建て'], ['mansion', 'マンション']] as const)
+    .map(([type, label]) => ({ label, value: effectiveMonthly(row, type) }))
+    .filter((x): x is { label: '戸建て' | 'マンション'; value: number } => x.value !== null);
+  if (items.length === 0) return null;
+  return (
+    <span className={s.price}>
+      実質月額 {items.map((x, i) => <span key={x.label}>{i > 0 && '・'}{x.label}<b>{yen(x.value)}</b></span>)}
+    </span>
+  );
+}
+
 // 「au・UQモバイル」のような表記を、スマホごとのバッジに分ける
 const carriersOf = (label: string) => label.split('・');
 
@@ -90,11 +106,11 @@ export function CarrierMap({ pageType }: { pageType: string }) {
               <span className={s.caption}>使っているスマホ</span>
               <div className={s.chips}>{carriersOf(c.carrier).map(n => <BrandBadge key={n} name={n} size="sm" />)}</div>
             </div>
-            <span className={s.arrow} aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </span>
+            <span className={s.nara}>なら</span>
             <div className={s.to}>
+              <span className={s.caption}>おすすめの光回線</span>
               <a href={`#${c.pickId}`} className={s.badgeLink}><BrandBadge name={nameOf(c.pickId)} size="lg" /></a>
+              <EffectivePrice id={c.pickId} />
               <p>{c.reason}</p>
               {c.alt && <small>{c.alt}</small>}
               <TrackedLink
@@ -122,9 +138,20 @@ export function CarrierMapMini() {
       {CARRIER_PICKS.map(c => (
         <li key={c.carrier}>
           <TrackedNextLink href={`/hikari#carrier`} className={s.miniRow} event="home_cta_click" params={{ cta: 'carrier_map', carrier: c.carrier }}>
-            <span className={s.chips}>{carriersOf(c.carrier).map(n => <BrandBadge key={n} name={n} size="sm" />)}</span>
-            <span className={s.miniArrow} aria-hidden="true">→</span>
-            <BrandBadge name={nameOf(c.pickId)} />
+            <span className={s.miniPair}>
+              <span className={s.miniSide}>
+                <span className={s.caption}>使っているスマホ</span>
+                <span className={s.chips}>{carriersOf(c.carrier).map(n => <BrandBadge key={n} name={n} size="sm" />)}</span>
+              </span>
+              <span className={s.nara}>なら</span>
+              <span className={s.miniSide}>
+                <span className={s.caption}>おすすめの光回線</span>
+                <BrandBadge name={nameOf(c.pickId)} />
+              </span>
+            </span>
+            <EffectivePrice id={c.pickId} />
+            <span className={s.reason}>{c.reason}</span>
+            <span className={s.more}>詳しく見る<span aria-hidden="true"> ›</span></span>
           </TrackedNextLink>
         </li>
       ))}
