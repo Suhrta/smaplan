@@ -67,6 +67,16 @@ const TROUBLE_EXCLUDE: Record<string, string[]> = {
 };
 const TOP_ROWS = 3;
 
+// 乗り換え記事は、記事に出てくる回線（＝乗り換え元）ではなく、案内したい申込先を記事ごとに指定する。
+// ここに載せた記事は、スマホの記事でも上部に申込先を出す
+const POST_PICKS: Record<string, string[]> = {
+  'softbank-hikari-price-up-switch': ['gmobb_hikari', 'nuro_hikari', 'wimax_home'],
+  'docomo-hikari-switch-ahamo': ['gmobb_hikari', 'nuro_hikari'],
+  'hikari-switch-cancel-fee-cover': ['gmobb_hikari', 'nuro_hikari', 'docomo_hikari', 'softbank_hikari'],
+  'ymobile-switch-guide': ['ymobile_simple3_m', 'ymobile_simple3_s'],
+  'ahamo-switch-guide': ['ahamo_30gb', 'ahamo_110gb'],
+};
+
 export function isKaisenPost(slug: string): boolean {
   return /hikari|home-router|home-5g|internet|kaisen|ipv6|router|wifi-trouble/.test(slug);
 }
@@ -128,11 +138,13 @@ export function BlogPlanBox({
 }: { slug: string; title: string; content: string; variant?: 'top' | 'end' }) {
   const kaisen = isKaisenPost(slug);
   const trouble = kaisen && hasTriage(slug);
-  // 記事上部の申込先は、回線の比較・レビュー系記事だけ（WiFiトラブル記事は直し方が先）
-  if (variant === 'top' && (!kaisen || trouble)) return null;
-  const picked = trouble
-    ? SWITCH_CANDIDATES.filter(id => !(TROUBLE_EXCLUDE[slug] ?? []).includes(id)).slice(0, MAX_ROWS - 1)
-    : pickIds(kaisen ? KAISEN_ALIASES : MOBILE_ALIASES, title, content);
+  // 記事上部の申込先は、回線の比較・レビュー系記事と POST_PICKS の記事だけ（WiFiトラブル記事は直し方が先）
+  const fixedPicks = POST_PICKS[slug];
+  if (variant === 'top' && ((!kaisen && !fixedPicks) || trouble)) return null;
+  const picked = fixedPicks
+    ?? (trouble
+      ? SWITCH_CANDIDATES.filter(id => !(TROUBLE_EXCLUDE[slug] ?? []).includes(id)).slice(0, MAX_ROWS - 1)
+      : pickIds(kaisen ? KAISEN_ALIASES : MOBILE_ALIASES, title, content));
   const allRows = (picked.length > 0 ? picked : kaisen ? DEFAULT_KAISEN : DEFAULT_MOBILE)
     .map(kaisen ? kaisenRow : mobileRow)
     .filter((r): r is Row => r !== null);
@@ -141,7 +153,7 @@ export function BlogPlanBox({
   if (rows.length === 0) return null;
   const top = variant === 'top';
   const heading = top
-    ? 'この記事で紹介している回線の申込先'
+    ? `この記事で紹介している${kaisen ? '回線' : 'プラン'}の申込先`
     : trouble ? '直らないときの乗り換え候補' : '関連プランの最新料金';
   const lead = top
     ? '料金は確認日時点です。「PR」のボタンは広告リンクです。'
