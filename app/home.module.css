@@ -9,7 +9,7 @@
 .note { margin: 8px 0 0; color: #5b616b; font-size: 13px; }
 
 /* メインビジュアル */
-.hero { overflow: hidden; background: var(--shu); color: #fff; }
+.hero { overflow: hidden; background: var(--shu); color: #fff; transition: background-color .3s; }
 .heroInner { max-width: 1040px; margin: 0 auto; padding: 56px 20px 64px; }
 .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin-top: 44px; }
 .btn { display: flex; align-items: center; justify-content: center; min-height: 68px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 8px; font-size: 19px; font-weight: 800; text-align: center; text-decoration: none; color: var(--ink); }
@@ -21,6 +21,9 @@
 .heroSub { background: var(--ink); color: #fff; }
 .heroSub:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .hero a:focus-visible { outline-color: #fff; }
+
+/* 家のネットのタブでは、朱色の代わりに青を使う（白い文字とのコントラスト比は約6:1） */
+.netTheme { --shu: #1d5bb8; --shu-dark: #164a96; }
 
 /* スマホ／家のネットの切り替えタブ */
 .tabs { display: inline-flex; gap: 4px; margin-bottom: 28px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.18); }

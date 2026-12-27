@@ -48,7 +48,7 @@ export function HomeTabs({ smaho, net }: { smaho: ReactNode; net: ReactNode }) {
 
   return (
     <>
-      <section className={s.hero}>
+      <section className={`${s.hero} ${tab === 'net' ? s.netTheme : ''}`}>
         <div className={s.heroInner}>
           <div className={s.tabs} role="tablist" aria-label="見直すもの">
             {TABS.map(t => (
@@ -67,7 +67,7 @@ export function HomeTabs({ smaho, net }: { smaho: ReactNode; net: ReactNode }) {
             ))}
           </div>
           <div className={s.heroBody}>
-            <HeroCut key={current.id} word={current.word} />
+            <HeroCut key={current.id} word={current.word} device={current.id === 'net' ? 'router' : 'phone'} />
             <div className={s.ctas} id="service">
               <TrackedNextLink href={current.cta.href} className={`${s.btn} ${s.heroMain}`} event="home_cta_click" params={{ cta: current.id, position: 'hero' }}>
                 {current.cta.label}<span aria-hidden="true">→</span>
@@ -78,7 +78,7 @@ export function HomeTabs({ smaho, net }: { smaho: ReactNode; net: ReactNode }) {
         </div>
       </section>
       <div id="panel-smaho" role="tabpanel" aria-labelledby="tab-smaho" hidden={tab !== 'smaho'}>{smaho}</div>
-      <div id="panel-net" role="tabpanel" aria-labelledby="tab-net" hidden={tab !== 'net'}>{net}</div>
+      <div id="panel-net" role="tabpanel" aria-labelledby="tab-net" hidden={tab !== 'net'} className={s.netTheme}>{net}</div>
     </>
   );
 }
