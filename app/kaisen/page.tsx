@@ -10,6 +10,7 @@ import kaisenPlansData from '@/data/kaisen-plans.json';
 import { KAISEN_PAGE_IDS } from '@/lib/kaisenPages';
 import { SiteHeader, LogoHeader } from '@/app/components/SiteHeader';
 import { SiteFooter } from '@/app/components/SiteFooter';
+import { DiagnoseTabs } from '@/app/components/DiagnoseTabs';
 import { DiagnoseLanding } from '@/app/components/DiagnoseLanding';
 
 const kaisenPlan = (id: string) => kaisenPlansData.find(p => p.id === id)!;
@@ -164,7 +165,7 @@ function OptionButton({
       onClick={onClick}
       className={`flex w-full items-center gap-3 rounded-xl border-2 px-[18px] py-3.5 text-left text-[15px] transition-all duration-150 ${
         selected
-          ? 'border-[#cf3412] bg-[#fdf0ec] font-semibold text-[#cf3412]'
+          ? 'border-[var(--shu)] bg-[var(--shu-soft)] font-semibold text-[var(--shu)]'
           : 'border-[#dcdfe4] bg-white font-medium text-[#161a21] hover:border-[#161a21] hover:bg-[#f5f5f3]'
       }`}
       style={{ minHeight: 56 }}
@@ -174,7 +175,7 @@ function OptionButton({
           multi ? 'rounded' : 'rounded-full'
         } ${
           selected
-            ? 'border-2 border-[#cf3412] bg-[#cf3412]'
+            ? 'border-2 border-[var(--shu)] bg-[var(--shu)]'
             : 'border-2 border-[#dcdfe4] bg-transparent'
         }`}
       >
@@ -243,7 +244,15 @@ export default function KaisenPage() {
     if (restoredRef.current) return;
     restoredRef.current = true;
     // useSearchParams を使うと本文が最初のHTMLに含まれなくなるため、ここで直接読む
-    const encoded = new URLSearchParams(window.location.search).get('a');
+    const params = new URLSearchParams(window.location.search);
+    // トップの診断ボタン（?start=1）からは、見出しのページを挟まずに1問目から始める。
+    // 再読み込みで最初に戻らないよう、URLから start を消す
+    if (params.get('start') === '1') {
+      window.history.replaceState(null, '', window.location.pathname);
+      startDiagnose();
+      return;
+    }
+    const encoded = params.get('a');
     if (encoded) {
       try {
         const decoded = JSON.parse(atob(encoded)) as Answers;
@@ -387,7 +396,8 @@ export default function KaisenPage() {
       advanceTimerRef.current = null;
     }
     if (step > 0) { setStep(s => s - 1); setPrefectureFilter(''); }
-    else setView('landing');
+    // 1問目の「トップへ」はサイトのトップへ（回線診断からは家のネットのタブ）
+    else window.location.assign('/#net');
   }
 
   // ── Loading ──
@@ -404,7 +414,7 @@ export default function KaisenPage() {
               key={i}
               className="h-3.5 w-3.5 rounded-full"
               style={{
-                background: '#cf3412',
+                background: 'var(--shu)',
                 animation: `pulse 1.1s ease-in-out ${d}s infinite`,
               }}
             />
@@ -473,7 +483,7 @@ export default function KaisenPage() {
           {error && <ErrorBanner message={error} />}
 
           {/* Header Banner */}
-          <div className="mb-6 rounded-2xl p-7 text-center text-white" style={{ background: '#cf3412' }}>
+          <div className="mb-6 rounded-2xl p-7 text-center text-white" style={{ background: 'var(--shu)' }}>
             <div className="mb-1.5 text-[13px] opacity-90">あなたにおすすめの回線</div>
             <div className="mb-1 text-2xl font-extrabold leading-[1.2]">
               {topRec?.name}
@@ -515,11 +525,11 @@ export default function KaisenPage() {
                   return (
                     <tr key={i}>
                       <td className={`px-2 py-3 text-[13px] font-semibold text-[#161a21] ${isLast ? '' : 'border-b border-[#dcdfe4]'}`}>
-                        <span className={`mr-1.5 text-[11px] font-bold ${isTop ? 'text-[#cf3412]' : 'text-[#6b717b]'}`}>{rec.rank}位</span>
+                        <span className={`mr-1.5 text-[11px] font-bold ${isTop ? 'text-[var(--shu)]' : 'text-[#6b717b]'}`}>{rec.rank}位</span>
                         {rec.name}
                       </td>
                       <td className={`px-1.5 py-3 text-center text-[11px] text-[#4b515b] ${isLast ? '' : 'border-b border-[#dcdfe4]'}`}>{rec.type}</td>
-                      <td className={`px-1.5 py-3 text-right text-[13px] font-bold text-[#cf3412] ${isLast ? '' : 'border-b border-[#dcdfe4]'}`}>{rec.monthly_cost.toLocaleString()}円</td>
+                      <td className={`px-1.5 py-3 text-right text-[13px] font-bold text-[var(--shu)] ${isLast ? '' : 'border-b border-[#dcdfe4]'}`}>{rec.monthly_cost.toLocaleString()}円</td>
                       <td className={`px-2 py-3 text-right text-xs text-[#4b515b] ${isLast ? '' : 'border-b border-[#dcdfe4]'}`}>{rec.max_speed}</td>
                     </tr>
                   );
@@ -537,18 +547,18 @@ export default function KaisenPage() {
                   key={i}
                   className={`relative overflow-hidden rounded-2xl bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${
                     isTop
-                      ? 'border-2 border-[#cf3412]'
+                      ? 'border-2 border-[var(--shu)]'
                       : 'border border-[#dcdfe4]'
                   }`}
                 >
                   {isTop && (
-                    <div className="px-4 py-2 text-center text-xs font-extrabold tracking-[0.06em] text-white" style={{ background: '#cf3412' }}>
+                    <div className="px-4 py-2 text-center text-xs font-extrabold tracking-[0.06em] text-white" style={{ background: 'var(--shu)' }}>
                       最もおすすめ
                     </div>
                   )}
                   <div className="p-5">
                     <div className="mb-3 flex items-center gap-2">
-                      <span className={`rounded-full px-3 py-[3px] text-xs font-bold text-white ${isTop ? '' : 'bg-[#4b515b]'}`} style={isTop ? { background: '#cf3412' } : undefined}>
+                      <span className={`rounded-full px-3 py-[3px] text-xs font-bold text-white ${isTop ? '' : 'bg-[#4b515b]'}`} style={isTop ? { background: 'var(--shu)' } : undefined}>
                         {rec.rank}位
                       </span>
                       <span className="rounded-md border border-[#dcdfe4] bg-[#f5f5f3] px-2.5 py-[3px] text-[11px] font-semibold text-[#4b515b]">
@@ -560,11 +570,11 @@ export default function KaisenPage() {
                       {rec.name}
                     </div>
 
-                    <div className="mb-3 flex items-baseline gap-2 rounded-[10px] bg-[#fdf0ec] px-3.5 py-3">
-                      <span className={`font-extrabold text-[#cf3412] ${isTop ? 'text-[30px]' : 'text-[26px]'}`}>
+                    <div className="mb-3 flex items-baseline gap-2 rounded-[10px] bg-[var(--shu-soft)] px-3.5 py-3">
+                      <span className={`font-extrabold text-[var(--shu)] ${isTop ? 'text-[30px]' : 'text-[26px]'}`}>
                         {rec.monthly_cost.toLocaleString()}
                       </span>
-                      <span className="text-[13px] font-semibold text-[#cf3412]">円/月</span>
+                      <span className="text-[13px] font-semibold text-[var(--shu)]">円/月</span>
                     </div>
 
                     <div className="mb-3 flex flex-wrap gap-1.5">
@@ -599,9 +609,9 @@ export default function KaisenPage() {
                       className={`flex w-full items-center justify-center rounded-xl py-3 text-[15px] font-bold no-underline transition-all duration-200 hover:brightness-110 ${
                         isTop
                           ? 'text-white'
-                          : 'border-2 border-[#cf3412] bg-white text-[#cf3412] hover:bg-[#fdf0ec]'
+                          : 'border-2 border-[var(--shu)] bg-white text-[var(--shu)] hover:bg-[var(--shu-soft)]'
                       }`}
-                      style={isTop ? { background: '#cf3412', minHeight: 48 } : { minHeight: 48 }}
+                      style={isTop ? { background: 'var(--shu)', minHeight: 48 } : { minHeight: 48 }}
                     >
                       {getKaisenCta(rec.affiliate_key).label} →{isKaisenAffiliate(rec.affiliate_key) && '（PR）'}
                     </a>
@@ -622,7 +632,7 @@ export default function KaisenPage() {
           {/* Advice */}
           {result.advice && (
             <div className="mb-6 rounded-2xl border border-[#dcdfe4] bg-white p-5">
-              <div className="mb-2 flex items-center gap-1.5 text-[13px] font-bold text-[#cf3412]">
+              <div className="mb-2 flex items-center gap-1.5 text-[13px] font-bold text-[var(--shu)]">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
                 AIからのアドバイス
               </div>
@@ -652,7 +662,7 @@ export default function KaisenPage() {
             </button>
             <Link
               href="/smaho"
-              className="text-[13px] font-semibold text-[#cf3412] no-underline transition-opacity hover:opacity-70"
+              className="text-[13px] font-semibold text-[var(--shu)] no-underline transition-opacity hover:opacity-70"
             >
               スマホプラン診断も試す →
             </Link>
@@ -675,13 +685,14 @@ export default function KaisenPage() {
   return (
     <main className="mx-auto max-w-[560px] px-5 pb-10">
       <LogoHeader compact />
+      <div className="text-center"><DiagnoseTabs current="kaisen" onDark={false} /></div>
 
       <div className="mb-2.5 flex items-center gap-1">
         {QUESTIONS.map((_, i) => (
           <div
             key={i}
             className="h-1.5 flex-1 rounded-[3px] transition-colors duration-300"
-            style={{ background: i <= step ? '#cf3412' : '#dcdfe4' }}
+            style={{ background: i <= step ? 'var(--shu)' : '#dcdfe4' }}
           />
         ))}
       </div>
@@ -696,7 +707,7 @@ export default function KaisenPage() {
       </div>
 
       <h2 className="mb-5 flex items-start gap-2.5 text-[22px] font-bold leading-[1.5] text-[#161a21]">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[13px] font-extrabold tracking-[0.02em] text-white" style={{ background: '#cf3412' }}>
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[13px] font-extrabold tracking-[0.02em] text-white" style={{ background: 'var(--shu)' }}>
           Q{step + 1}
         </span>
         <span className="flex-1">{q.label}</span>
@@ -729,7 +740,7 @@ export default function KaisenPage() {
               onClick={() => toggle(q.key, opt, q.multi)}
               className={`rounded-xl border-2 px-3 py-2.5 text-center text-sm transition-all duration-150 ${
                 isSelected(q.key, opt)
-                  ? 'border-[#cf3412] bg-[#fdf0ec] font-semibold text-[#cf3412]'
+                  ? 'border-[var(--shu)] bg-[var(--shu-soft)] font-semibold text-[var(--shu)]'
                   : 'border-[#dcdfe4] bg-white font-medium text-[#161a21] hover:border-[#161a21] hover:bg-[#f5f5f3]'
               }`}
             >
@@ -768,7 +779,7 @@ export default function KaisenPage() {
             }`}
             style={{
               background: canNext()
-                ? '#cf3412'
+                ? 'var(--shu)'
                 : '#dcdfe4',
               minHeight: 52,
             }}

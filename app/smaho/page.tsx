@@ -7,6 +7,7 @@ import { getLink, getImpression, getMobileCta, isAffiliate } from '@/data/affili
 import { track } from '@/lib/analytics';
 import { SiteHeader, LogoHeader } from '@/app/components/SiteHeader';
 import { SiteFooter } from '@/app/components/SiteFooter';
+import { DiagnoseTabs } from '@/app/components/DiagnoseTabs';
 import { DiagnoseLanding, type SavingExample } from '@/app/components/DiagnoseLanding';
 import { VerifiedNote, oldestVerifiedAt } from '@/app/components/VerifiedNote';
 import { CountUp } from '@/app/components/CountUp';
@@ -336,7 +337,15 @@ export default function Home() {
     if (restoredRef.current) return;
     restoredRef.current = true;
     // useSearchParams を使うと本文が最初のHTMLに含まれなくなるため、ここで直接読む
-    const encoded = new URLSearchParams(window.location.search).get('a');
+    const params = new URLSearchParams(window.location.search);
+    // トップの診断ボタン（?start=1）からは、見出しのページを挟まずに1問目から始める。
+    // 再読み込みで最初に戻らないよう、URLから start を消す
+    if (params.get('start') === '1') {
+      window.history.replaceState(null, '', window.location.pathname);
+      startDiagnose();
+      return;
+    }
+    const encoded = params.get('a');
     if (encoded) {
       try {
         const decoded = JSON.parse(atob(encoded)) as Answers;
@@ -495,7 +504,8 @@ export default function Home() {
       advanceTimerRef.current = null;
     }
     if (step > 0) setStep(s => s - 1);
-    else setView('landing');
+    // 1問目の「トップへ」はサイトのトップへ（回線診断からは家のネットのタブ）
+    else window.location.assign('/');
   }
 
   // ── Loading ──
@@ -820,6 +830,7 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-[560px] px-5 pb-10">
       <LogoHeader compact />
+      <div className="text-center"><DiagnoseTabs current="smaho" onDark={false} /></div>
 
       <div className="mb-2.5 flex items-center gap-1">
         {QUESTIONS.map((_, i) => (

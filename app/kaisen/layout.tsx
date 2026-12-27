@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import home from '../home.module.css';
 
 export const metadata: Metadata = {
   title: 'ネット回線診断｜AIが最適な光回線・WiFiを無料で提案【2026年最新】| スマートプラン',
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
+// 回線診断はトップの「家のネット」と同じ青で表示する（サイトのロゴは朱色のまま）
 export default function KaisenLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <div className={home.netTheme}>{children}</div>;
 }

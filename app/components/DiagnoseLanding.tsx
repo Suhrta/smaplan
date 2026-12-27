@@ -4,6 +4,7 @@ import d from './diagnose.module.css';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { Yen } from './Yen';
+import { DiagnoseTabs } from './DiagnoseTabs';
 
 export type SavingExample = {
   before: string;
@@ -31,7 +32,7 @@ function PhoneArt() {
           <rect x="142" y={y + 21} width={[58, 44, 52][i]} height="12" rx="3" fill="#161a21" />
           <circle cx="114" cy={y + 27} r="15" fill="none" stroke="#161a21" strokeWidth="4" />
           <g className={d[`tick${i + 1}`]}>
-            <circle cx="114" cy={y + 27} r="19" fill="#cf3412" />
+            <circle cx="114" cy={y + 27} r="19" fill="var(--shu)" />
             <path d={`M105 ${y + 27}l7 7 13-14`} fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         </g>
@@ -60,7 +61,7 @@ function HouseArt() {
       <rect x="160" y="236" width="62" height="54" rx="8" fill="#ffd21f" />
       <circle cx="178" cy="272" r="5" fill="#161a21" />
       <path d="M192 272h18" stroke="#161a21" strokeWidth="6" strokeLinecap="round" />
-      <g fill="none" stroke="#cf3412" strokeWidth="10" strokeLinecap="round">
+      <g fill="none" stroke="var(--shu)" strokeWidth="10" strokeLinecap="round">
         <path className={d.wave1} d="M176 220a20 20 0 0130 0" />
         <path className={d.wave2} d="M161 203a41 41 0 0160 0" />
         <path className={d.wave3} d="M146 186a62 62 0 0190 0" />
@@ -95,6 +96,7 @@ export function DiagnoseLanding({
         <section className={s.hero}>
           <div className={d.hero}>
             <div>
+              <DiagnoseTabs current={kind} />
               <h1>{titleLines[0]}<br />{titleLines[1]}<br className={d.spBreak} />{titleLines[2]}</h1>
               <button type="button" onClick={onStart} className={`${s.btn} ${s.heroMain} ${d.start}`}>
                 診断スタート<span aria-hidden="true">→</span>
