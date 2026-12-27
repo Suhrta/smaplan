@@ -71,7 +71,7 @@ export function FeatureIcon({ type }: { type: HikariFeature['icon'] | 'search' |
 }
 
 // 特徴ごとに、当てはまる回線のバッジを並べた一覧図。バッジを押すと同じページの申込先へ移動する
-export function FeatureMap() {
+export function FeatureMap({ hrefBase = '' }: { hrefBase?: string }) {
   return (
     <div className={s.features}>
       {HIKARI_FEATURES.filter(f => f.rowIds.length > 0).map(f => (
@@ -86,7 +86,7 @@ export function FeatureMap() {
           <ul className={s.badges}>
             {f.rowIds.map((id, i) => (
               <li key={id}>
-                <a href={`#${id}`} className={s.badgeLink}>
+                <a href={`${hrefBase}#${id}`} className={s.badgeLink}>
                   {f.icon === 'yen' && <span className={s.rank}>{i + 1}</span>}
                   <BrandBadge name={nameOf(id)} />
                 </a>
@@ -100,7 +100,7 @@ export function FeatureMap() {
 }
 
 // 使っているスマホ → 選ぶ回線 の対応図
-export function CarrierMap({ pageType }: { pageType: string }) {
+export function CarrierMap({ pageType, hrefBase = '' }: { pageType: string; hrefBase?: string }) {
   return (
     <ol className={s.map}>
       {CARRIER_PICKS.map(c => {
@@ -115,7 +115,7 @@ export function CarrierMap({ pageType }: { pageType: string }) {
             <span className={s.nara}>なら</span>
             <div className={s.to}>
               <span className={s.caption}>おすすめの光回線</span>
-              <a href={`#${c.pickId}`} className={s.badgeLink}><BrandBadge name={nameOf(c.pickId)} size="lg" /></a>
+              <a href={`${hrefBase}#${c.pickId}`} className={s.badgeLink}><BrandBadge name={nameOf(c.pickId)} size="lg" /></a>
               <EffectivePrice id={c.pickId} />
               <p>{c.reason}</p>
               {c.alt && <small>{c.alt}</small>}
