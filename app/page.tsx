@@ -11,9 +11,10 @@ import { DATA_TIERS, rankedPlans } from '@/lib/dataTiers';
 import plans from '@/data/plans.json';
 import kaisenPlans from '@/data/kaisen-plans.json';
 import kaisenContents from '@/data/kaisen-contents.json';
-import { EFFECTIVE_MONTHS, HIKARI_ROWS } from '@/data/hikariRecommend';
+import { HIKARI_ROWS } from '@/data/hikariRecommend';
 import { BrandBadge } from './components/BrandBadge';
-import { CarrierMapMini } from './components/HikariVisuals';
+import { FeatureIcon } from './components/HikariVisuals';
+import { SwitchMap } from './components/SwitchMap';
 import s from './home.module.css';
 
 const COUNT_LABEL = `スマホ${plans.length}プランとネット回線${kaisenPlans.length}サービス`;
@@ -168,8 +169,27 @@ export default function PortalPage() {
           </div>
         </section>
 
+        <section className={s.section} id="start">
+          <div className={s.wrap}>
+            <h2 className={s.h2s}>何を見直しますか？</h2>
+            <div className={s.doors}>
+              <TrackedNextLink href="#price" className={s.door} event="home_cta_click" params={{ cta: 'door_smaho', position: 'doors' }}>
+                <FeatureIcon type="phone" />
+                <span><b>スマホ代を下げたい</b><small>容量別の最安と、今のスマホからの乗り換え先</small></span>
+                <span className={s.doorArrow} aria-hidden="true">↓</span>
+              </TrackedNextLink>
+              <TrackedNextLink href="#kaisen" className={s.door} event="home_cta_click" params={{ cta: 'door_hikari', position: 'doors' }}>
+                <FeatureIcon type="wifi" />
+                <span><b>光回線を選びたい</b><small>スマホのセット割で選ぶ光回線と、実質月額の比較</small></span>
+                <span className={s.doorArrow} aria-hidden="true">↓</span>
+              </TrackedNextLink>
+            </div>
+          </div>
+        </section>
+
         <section className={s.section} id="price">
           <div className={s.wrap}>
+            <p className={s.area}>スマホ代を下げる</p>
             <h2>いちばん安いのは？</h2>
             <Reveal className={s.picks}>
               {picks.map(({ tier, best }) => (
@@ -190,10 +210,28 @@ export default function PortalPage() {
           </div>
         </section>
 
+        <section className={s.section} id="switch">
+          <div className={s.wrap}>
+            <h2 className={s.h2s}>今のスマホから乗り換えるなら</h2>
+            <SwitchMap pageType="home" />
+            <p className={s.note}>割引前の月額です。同じ回線のまま、料金の安いブランドへ移る組み合わせを載せています。</p>
+          </div>
+        </section>
+
+        <section className={s.section} id="plans">
+          <div className={s.wrap}>
+            <h2 className={s.h2s}>スマホを名前で選ぶ</h2>
+            <div className={s.names}>
+              {brands.map(b => <Link key={b.id} href={`/carrier/${b.id}`}><BrandBadge name={b.name} /></Link>)}
+            </div>
+          </div>
+        </section>
+
         <section className={s.section} id="kaisen">
           <div className={s.wrap}>
             <div className={s.net}>
               <div className={s.netText}>
+                <p className={s.area}>光回線・家のネットを選ぶ</p>
                 <h2>家のネットも、ばっさり。</h2>
                 <TrackedNextLink href="/kaisen" className={`${s.btn} ${s.yellow}`} event="home_cta_click" params={{ cta: 'kaisen', position: 'net' }}>
                   回線を無料診断
@@ -210,23 +248,6 @@ export default function PortalPage() {
               </Reveal>
             </div>
             {linesVerified && <p className={s.note}>割引前の月額の最安。工事費や端末代は含みません。料金確認日：{linesVerified}</p>}
-          </div>
-        </section>
-
-        <section className={s.section} id="plans">
-          <div className={s.wrap}>
-            <h2 className={s.h2s}>スマホを名前で選ぶ</h2>
-            <div className={s.names}>
-              {brands.map(b => <Link key={b.id} href={`/carrier/${b.id}`}><BrandBadge name={b.name} /></Link>)}
-            </div>
-          </div>
-        </section>
-
-        <section className={s.section} id="carrier-map">
-          <div className={s.wrap}>
-            <h2 className={s.h2s}>スマホに合う光回線</h2>
-            <CarrierMapMini />
-            <p className={s.note}>セット割と実質月額から1社に絞っています。実質月額は{EFFECTIVE_MONTHS}か月使った場合の1か月あたりの負担です（工事費の割引と、条件なしの特典を含む）。</p>
           </div>
         </section>
 

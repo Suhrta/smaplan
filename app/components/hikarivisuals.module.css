@@ -26,8 +26,9 @@
 .cta:hover { background: var(--shu-dark); }
 .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-/* トップページ用の縮小版 */
+/* 乗り換え先の図（トップ・プラン一覧） */
 .mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.switch { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; }
 .miniRow { display: flex; flex-direction: column; height: 100%; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; color: var(--ink); text-decoration: none; }
 .miniRow:hover { border-color: var(--shu); }
 .miniRow:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -36,7 +37,8 @@
 .miniPair .nara { padding-bottom: 6px; }
 .reason { display: block; margin-top: 4px; color: var(--text-sub); font-size: 13px; line-height: 1.6; }
 .more { align-self: flex-end; display: inline-flex; align-items: center; min-height: 36px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--shu); border-radius: 999px; color: var(--shu); font-size: 13px; font-weight: 700; }
-.miniRow:hover .more { background: var(--shu); color: #fff; }
+.miniRow:hover .more, .more:hover { background: var(--shu); color: #fff; }
+.priceNote { margin-left: 2px; font-size: 11px; }
 
 @media (max-width: 680px) {
   .features { grid-template-columns: 1fr; }

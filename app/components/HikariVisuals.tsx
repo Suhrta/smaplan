@@ -1,5 +1,5 @@
 import { BrandBadge } from './BrandBadge';
-import { TrackedLink, TrackedNextLink } from './TrackedLink';
+import { TrackedLink } from './TrackedLink';
 import { getKaisenCta, getKaisenLink, isKaisenAffiliate } from '@/data/kaisenAffiliateLinks';
 import { CARRIER_PICKS, HIKARI_FEATURES, HIKARI_ROWS, effectiveMonthly, type HikariFeature } from '@/data/hikariRecommend';
 import s from './hikarivisuals.module.css';
@@ -25,7 +25,7 @@ function EffectivePrice({ id }: { id: string }) {
 const carriersOf = (label: string) => label.split('・');
 
 // 自作のアイコン（各社のロゴや他サイトの絵は使わない）
-export function FeatureIcon({ type }: { type: HikariFeature['icon'] | 'search' }) {
+export function FeatureIcon({ type }: { type: HikariFeature['icon'] | 'search' | 'wifi' }) {
   return (
     <svg viewBox="0 0 40 40" className={s.icon} aria-hidden="true">
       <circle cx="20" cy="20" r="19" fill="var(--paper)" />
@@ -54,6 +54,12 @@ export function FeatureIcon({ type }: { type: HikariFeature['icon'] | 'search' }
         </>
       )}
       {type === 'bolt' && <path d="M22 7L12 22h7l-2 11 11-16h-7z" fill="var(--ki)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />}
+      {type === 'wifi' && (
+        <>
+          <path d="M9 18a16 16 0 0122 0M13.5 22.5a9.5 9.5 0 0113 0" fill="none" stroke="var(--shu)" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="20" cy="28" r="3" fill="var(--ink)" />
+        </>
+      )}
       {type === 'search' && (
         <>
           <path d="M20 8c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z" fill="var(--shu)" />
@@ -128,33 +134,5 @@ export function CarrierMap({ pageType }: { pageType: string }) {
         );
       })}
     </ol>
-  );
-}
-
-// トップページ用の縮小版。押すと /hikari の対応図へ
-export function CarrierMapMini() {
-  return (
-    <ul className={s.mini}>
-      {CARRIER_PICKS.map(c => (
-        <li key={c.carrier}>
-          <TrackedNextLink href={`/hikari#carrier`} className={s.miniRow} event="home_cta_click" params={{ cta: 'carrier_map', carrier: c.carrier }}>
-            <span className={s.miniPair}>
-              <span className={s.miniSide}>
-                <span className={s.caption}>使っているスマホ</span>
-                <span className={s.chips}>{carriersOf(c.carrier).map(n => <BrandBadge key={n} name={n} size="sm" />)}</span>
-              </span>
-              <span className={s.nara}>なら</span>
-              <span className={s.miniSide}>
-                <span className={s.caption}>おすすめの光回線</span>
-                <BrandBadge name={nameOf(c.pickId)} />
-              </span>
-            </span>
-            <EffectivePrice id={c.pickId} />
-            <span className={s.reason}>{c.reason}</span>
-            <span className={s.more}>詳しく見る<span aria-hidden="true"> ›</span></span>
-          </TrackedNextLink>
-        </li>
-      ))}
-    </ul>
   );
 }
