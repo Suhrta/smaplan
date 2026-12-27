@@ -92,9 +92,9 @@ export default function HikariPage() {
           <ol>
             <li>まず、家族が使っているスマホとセット割になる回線を選ぶ。</li>
             <li>
-              セット割がないなら実質月額で選ぶ。戸建てはNURO光が{yen(effectiveOf('house', 'nuro_hikari'))}、関西ならeo光が{yen(effectiveOf('house', 'eo_hikari'))}。
+              セット割がないなら実質月額で選ぶ。戸建てはGMO光アクセスが{yen(effectiveOf('house', 'gmobb_hikari'))}、関西ならeo光が{yen(effectiveOf('house', 'eo_hikari'))}。速度重視ならNURO光（{yen(effectiveOf('house', 'nuro_hikari'))}）。
             </li>
-            <li>マンションはドコモ光が{yen(effectiveOf('mansion', 'docomo_hikari'))}で、計算できた中の最安。</li>
+            <li>マンションはGMO光アクセスが{yen(effectiveOf('mansion', 'gmobb_hikari'))}で、計算できた中の最安。ドコモのスマホならドコモ光（{yen(effectiveOf('mansion', 'docomo_hikari'))}）。</li>
           </ol>
         </section>
         <p className={s.note}>実質月額は{EFFECTIVE_MONTHS}か月使った場合の1か月あたりの負担です。<a href="#conditions">計算条件</a></p>
@@ -132,7 +132,7 @@ export default function HikariPage() {
         <ul className={s.list}>
           <li>式：（{EFFECTIVE_MONTHS}か月分の月額＋事務手数料＋工事費−工事費の割引−特典）÷{EFFECTIVE_MONTHS}。税込で、1円未満は四捨五入。</li>
           <li>回線を新しく引き、{EFFECTIVE_MONTHS}か月解約しない場合です。開通月も1か月分として数えています。</li>
-          <li>特典は、乗り換えなどの条件がなく、受付中と確認できたものだけを引いています。該当するのはドコモ光の20,000ptで、1ptを1円としました。</li>
+          <li>特典は、乗り換えなどの条件がなく、受付中と確認できたものだけを引いています。該当するのはドコモ光の20,000pt（1ptを1円とします）と、GMO光アクセスの申込ページ特典5,000円です。</li>
           <li>スマホのセット割、セット割に必要なオプション、土日の割増工事費、Wi-Fiルーター代、ユニバーサルサービス料は含みません。NURO光の25か月目からのルーター料金と、auひかり（戸建て）の電話770円は、必須または割引の条件なので含めています。</li>
           <li>ドコモ光の工事費は現金の割引ではなく、期間・用途限定のdポイントで戻ります。</li>
           <li>eo光（戸建て）の3年目は、2年目と同じ5,500円として計算しています。</li>

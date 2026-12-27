@@ -2,7 +2,7 @@
 // 金額はすべて税込。各社の公式ページで確認した数字だけを入れ、確認できない項目は null にする（推測で埋めない）。
 // 料金を直したら HIKARI_UPDATED_AT と、その行の checkedAt・sources も更新する。
 
-export const HIKARI_UPDATED_AT = '2026-12-25';
+export const HIKARI_UPDATED_AT = '2026-12-27';
 export const EFFECTIVE_MONTHS = 36;
 
 type Offer = {
@@ -130,12 +130,12 @@ export const HIKARI_ROWS: HikariRow[] = [
       schedule: [[4378, 36]], monthly: '4,378円', fee: 3300,
       construction: '最大28,600円', constructionNote: '36か月で同額を値引き', constructionNet: 0,
     },
-    cashback: '要確認',
-    cashbackNote: '公式に35,000円の記載がありますが、対象期間が2026年9月30日までの表示です。実質月額には入れていません',
+    cashback: '受付期間外',
+    cashbackNote: '公式の35,000円の特典は対象期間が2026年9月30日までの表示のままで、新しい特典の記載はありません（2026年12月27日確認）',
     cashbackAmount: 0,
     setDiscount: '最大1,100円/月',
     setNote: 'au・UQモバイル。光電話の契約が必要',
-    checkedAt: '2026-12-25',
+    checkedAt: '2026-12-27',
     sources: [
       { label: '料金', url: 'https://join.biglobe.ne.jp/ftth/hikari/price/' },
       { label: '特典', url: 'https://join.biglobe.ne.jp/ftth/hikari/campaign/' },
@@ -156,12 +156,12 @@ export const HIKARI_ROWS: HikariRow[] = [
       monthlyNote: '24か月目まで。25か月目から5,720円＋ルーター550円', fee: 6050,
       construction: '55,000円', constructionNote: '36か月で同額を割引', constructionNet: 0,
     },
-    cashback: '20,000円（期間限定）',
-    cashbackNote: '2026年12月28日8:59までの表示。受け取りは17か月後。終了が近いので実質月額には入れていません',
+    cashback: '現在の特典は公式で確認',
+    cashbackNote: '20,000円のキャッシュバックは2026年12月28日8:59で受付終了。後継の特典は2026年12月27日時点で公式に記載がありません',
     cashbackAmount: 0,
     setDiscount: '公式で要確認',
     setNote: '今回見た公式ページに割引額の記載がありませんでした',
-    checkedAt: '2026-12-25',
+    checkedAt: '2026-12-27',
     sources: [{ label: '料金・特典', url: 'https://www.nuro.jp/' }],
   },
   {
@@ -195,22 +195,27 @@ export const HIKARI_ROWS: HikariRow[] = [
     id: 'gmobb_hikari',
     name: 'GMO光アクセス（GMOとくとくBB光）',
     speed: '1ギガ',
-    term: '公式で要確認',
+    term: '36か月・違約金なし',
     house: {
-      schedule: null, monthly: '4,818円', monthlyNote: '2026年12月22日に確認した料金', fee: null,
-      construction: '要確認', constructionNote: '今回は公式ページを確認できませんでした', constructionNet: null,
+      schedule: [[4818, 36]], monthly: '4,818円',
+      monthlyNote: '申込ページの料金。通常の料金ページは5,390円', fee: 3300,
+      construction: '26,400円', constructionNote: '36か月で同額を値引き。途中解約は残りを請求', constructionNet: 0,
     },
     mansion: {
-      schedule: null, monthly: '3,773円', monthlyNote: '2026年12月22日に確認した料金', fee: null,
-      construction: '要確認', constructionNote: '今回は公式ページを確認できませんでした', constructionNet: null,
+      schedule: [[3773, 36]], monthly: '3,773円',
+      monthlyNote: '申込ページの料金。通常の料金ページは4,290円', fee: 3300,
+      construction: '25,300円', constructionNote: '36か月で同額を値引き。途中解約は残りを請求', constructionNet: 0,
     },
-    cashback: '要確認',
-    cashbackNote: '申し込みページで金額が変わります',
-    cashbackAmount: 0,
+    cashback: '5,000円',
+    cashbackNote: '申込ページからの申し込みで全員対象。受け取りは開通から11か月目に案内。乗り換えの違約金補助など条件つきの特典は実質月額に入れていません',
+    cashbackAmount: 5000,
     setDiscount: 'なし',
     setNote: 'スマホを問わず同じ料金',
-    checkedAt: '2026-12-22',
-    sources: [{ label: '料金', url: 'https://gmobb.jp/lp/gmohikari/' }],
+    checkedAt: '2026-12-27',
+    sources: [
+      { label: '申込ページの料金・特典', url: 'https://gmobb.jp/lp/gmohikari/' },
+      { label: '料金プラン', url: 'https://gmobb.jp/service/gmohikari/price/' },
+    ],
   },
 ];
 
@@ -241,6 +246,6 @@ export const CARRIER_PICKS: Array<{ carrier: string; pickId: string; reason: str
   { carrier: 'au・UQモバイル', pickId: 'biglobe_hikari', reason: 'auひかりと同じセット割で、実質月額はこちらが安い', alt: '独自回線がよければauひかり。関西の戸建てはeo光も候補' },
   { carrier: 'ソフトバンク・ワイモバイル', pickId: 'softbank_hikari', reason: 'おうち割の対象。家族2台以上なら差が出やすい', alt: '1台だけならNURO光の実質月額とも比べる' },
   { carrier: 'mineo', pickId: 'eo_hikari', reason: 'mineoとのセット割がある', alt: '関西以外はNURO光' },
-  { carrier: '楽天モバイル', pickId: 'nuro_hikari', reason: '楽天ひかりは受付停止中。セット割なしで実質月額を優先', alt: '楽天ひかりを待つなら、再開は2027年1月中旬の予定' },
-  { carrier: 'ahamo・その他の格安SIM', pickId: 'nuro_hikari', reason: 'セット割がない分、実質月額の安さで選ぶ', alt: 'エリア外ならGMO光アクセスの料金を確認' },
+  { carrier: '楽天モバイル', pickId: 'gmobb_hikari', reason: '楽天ひかりは受付停止中。セット割なしで実質月額を優先', alt: '速度重視ならNURO光。楽天ひかりを待つなら、再開は2027年1月中旬の予定' },
+  { carrier: 'ahamo・その他の格安SIM', pickId: 'gmobb_hikari', reason: 'セット割がない分、実質月額の安さで選ぶ', alt: '速度重視ならNURO光（使える地域が限られます）' },
 ];
