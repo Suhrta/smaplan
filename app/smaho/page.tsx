@@ -733,7 +733,7 @@ export default function Home() {
                     }`}
                     style={isTop ? { background: '#cf3412', minHeight: 48 } : { minHeight: 48 }}
                   >
-                    詳細を見る →{isAffiliate(rec.affiliate_key) && '（PR）'}
+                    {isAffiliate(rec.affiliate_key) ? `${rec.carrier.replace(/（.*?）/g, "")}の申込ページへ →（PR）` : '詳細を見る →'}
                   </a>
                   {getImpression(rec.affiliate_key) && (
                     <img src={getImpression(rec.affiliate_key)!} width={1} height={1} alt="" className="pointer-events-none absolute opacity-0" />

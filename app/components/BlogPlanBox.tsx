@@ -8,6 +8,7 @@ import {
 } from '@/data/kaisenAffiliateLinks';
 import { TrackedLink } from './TrackedLink';
 import { formatVerifiedAt, salesSuspendedNote } from './VerifiedNote';
+import { hasTriage } from './WifiTriage';
 
 type Row = {
   id: string;
@@ -55,6 +56,16 @@ const MAX_ROWS = 4;
 // 記事にプラン名が出てこない場合に表示するプラン
 const DEFAULT_KAISEN = ['gmobb_hikari', 'docomo_hikari', 'docomo_home5g'];
 const DEFAULT_MOBILE = ['ahamo_30gb', 'linemo_best_3gb', 'nichitsu_minna_20gb'];
+
+// WiFiトラブル記事は、読者が今つかっている回線で困っている前提。
+// 記事中に出てくる回線（＝困っている回線）ではなく、乗り換え候補を出す
+const SWITCH_CANDIDATES = ['gmobb_hikari', 'nuro_hikari', 'docomo_hikari', 'au_hikari'];
+const TROUBLE_EXCLUDE: Record<string, string[]> = {
+  'wifi-trouble-docomo': ['docomo_hikari'],
+  'wifi-trouble-au': ['au_hikari'],
+  'wifi-trouble-softbank': ['softbank_hikari', 'softbank_air'],
+};
+const TOP_ROWS = 3;
 
 export function isKaisenPost(slug: string): boolean {
   return /hikari|home-router|home-5g|internet|kaisen|ipv6|router|wifi-trouble/.test(slug);
@@ -112,24 +123,42 @@ function mobileRow(id: string): Row | null {
   };
 }
 
-export function BlogPlanBox({ slug, title, content }: { slug: string; title: string; content: string }) {
+export function BlogPlanBox({
+  slug, title, content, variant = 'end',
+}: { slug: string; title: string; content: string; variant?: 'top' | 'end' }) {
   const kaisen = isKaisenPost(slug);
-  const picked = pickIds(kaisen ? KAISEN_ALIASES : MOBILE_ALIASES, title, content);
-  const rows = (picked.length > 0 ? picked : kaisen ? DEFAULT_KAISEN : DEFAULT_MOBILE)
+  const trouble = kaisen && hasTriage(slug);
+  // 記事上部の申込先は、回線の比較・レビュー系記事だけ（WiFiトラブル記事は直し方が先）
+  if (variant === 'top' && (!kaisen || trouble)) return null;
+  const picked = trouble
+    ? SWITCH_CANDIDATES.filter(id => !(TROUBLE_EXCLUDE[slug] ?? []).includes(id)).slice(0, MAX_ROWS - 1)
+    : pickIds(kaisen ? KAISEN_ALIASES : MOBILE_ALIASES, title, content);
+  const allRows = (picked.length > 0 ? picked : kaisen ? DEFAULT_KAISEN : DEFAULT_MOBILE)
     .map(kaisen ? kaisenRow : mobileRow)
     .filter((r): r is Row => r !== null);
+  // 上部は申込ボタンが出るプランだけを短く並べる
+  const rows = variant === 'top' ? allRows.filter(r => r.cta).slice(0, TOP_ROWS) : allRows;
   if (rows.length === 0) return null;
+  const top = variant === 'top';
+  const heading = top
+    ? 'この記事で紹介している回線の申込先'
+    : trouble ? '直らないときの乗り換え候補' : '関連プランの最新料金';
+  const lead = top
+    ? '料金は確認日時点です。「PR」のボタンは広告リンクです。'
+    : trouble
+      ? '何を試しても直らないときは、回線そのものの見直しどきです。「PR」のボタンは広告リンクです。'
+      : '本文と金額が異なる場合は、こちらが新しい情報です。「PR」のボタンは広告リンクです。';
 
   return (
-    <section id="latest-prices" style={{
-      marginTop: 40, padding: '20px 18px',
+    <section id={top ? undefined : 'latest-prices'} style={{
+      margin: top ? '0 0 28px' : '40px 0 0', padding: top ? '16px 16px' : '20px 18px',
       background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10,
     }}>
       <h2 style={{ fontSize: 18, fontWeight: 800, margin: '0 0 6px', color: 'var(--text-main)' }}>
-        関連プランの最新料金
+        {heading}
       </h2>
       <p style={{ fontSize: 12, lineHeight: 1.7, color: 'var(--text-muted)', margin: '0 0 14px' }}>
-        本文と金額が異なる場合は、こちらが新しい情報です。「PR」のボタンは広告リンクです。
+        {lead}
       </p>
       <div style={{ display: 'grid', gap: 10 }}>
         {rows.map(r => {
@@ -167,7 +196,7 @@ export function BlogPlanBox({ slug, title, content }: { slug: string; title: str
                       target="_blank"
                       rel="nofollow noopener sponsored"
                       event="outbound_cta_click"
-                      params={{ plan_id: r.id, page_type: 'blog', blog_slug: slug, is_affiliate: true }}
+                      params={{ plan_id: r.id, page_type: 'blog', blog_slug: slug, is_affiliate: true, placement: top ? 'top' : trouble ? 'trouble_end' : 'end' }}
                       style={{
                         flex: '1 1 140px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                         minHeight: 44, padding: '0 10px', borderRadius: 8, background: 'var(--accent)',
