@@ -14,8 +14,6 @@
 .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin-top: 44px; }
 .btn { display: flex; align-items: center; justify-content: center; min-height: 68px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 8px; font-size: 19px; font-weight: 800; text-align: center; text-decoration: none; color: var(--ink); }
 .btn:hover { background: var(--ink); color: #fff; }
-.yellow { background: var(--ki); border-color: var(--ki); }
-.yellow:hover { background: #fff; border-color: #fff; color: var(--ink); }
 /* 朱色の背景・黄色のスマホと混ざらないよう、ボタンは白と墨の塗りだけにする */
 .hero .btn { justify-content: space-between; padding: 8px 24px; }
 .heroMain { background: #fff; border-color: #fff; }
@@ -24,8 +22,15 @@
 .heroSub:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .hero a:focus-visible { outline-color: #fff; }
 
+/* スマホ／家のネットの切り替えタブ */
+.tabs { display: inline-flex; gap: 4px; margin-bottom: 28px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.18); }
+.tab { min-width: 120px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; }
+.tab[aria-selected="true"] { background: #fff; color: var(--ink); }
+.tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
 @media (min-width: 900px) {
-  .heroInner { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 48px; align-items: center; padding-top: 40px; padding-bottom: 44px; }
+  .heroInner { padding-top: 28px; padding-bottom: 44px; }
+  .heroBody { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 48px; align-items: center; }
   .hero .ctas { grid-template-columns: 1fr; gap: 14px; margin: 0; }
 }
 
@@ -42,26 +47,7 @@
 .chips a:hover { background: var(--ink); color: #fff; }
 .wide { margin-top: 20px; }
 
-/* ネット回線 */
-.net { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; align-items: center; padding: 44px 40px; border-radius: 10px; background: var(--ink); color: #fff; }
-.net h2 { font-size: clamp(30px, 4vw, 42px); }
-.net .btn { margin-top: 20px; }
-.homes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.homeType { text-align: center; }
-.homeType svg { display: block; width: 100%; max-width: 130px; margin: 0 auto; }
-.homeType b { display: block; margin-top: 10px; font-size: 15px; }
-.homeType strong { display: block; font-size: 28px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; white-space: nowrap; }
-.homeType strong small { font-size: 13px; letter-spacing: 0; }
 
-/* 入口（スマホ／光回線） */
-.area { margin: 0 0 8px; color: var(--shu); font-size: 15px; font-weight: 800; }
-.net .area { color: var(--ki); }
-.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
-.door { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 96px; padding: 18px 20px; border: 2px solid var(--ink); border-radius: 10px; color: var(--ink); text-decoration: none; }
-.door:hover { background: var(--paper); }
-.door b { display: block; font-size: 19px; font-weight: 800; line-height: 1.4; }
-.door small { display: block; margin-top: 2px; color: var(--text-sub); font-size: 13px; line-height: 1.6; }
-.doorArrow { color: var(--shu); font-size: 20px; font-weight: 800; }
 
 /* 名前で選ぶ */
 .names { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
@@ -82,7 +68,6 @@
 .faq p { margin: 0; padding: 0 0 20px; color: #4b515b; font-size: 15px; line-height: 1.9; }
 
 @media (max-width: 760px) {
-  .doors { grid-template-columns: 1fr; gap: 10px; }
   .section { padding-top: 64px; }
   .last { padding-bottom: 72px; }
 
@@ -97,10 +82,4 @@
   .pickName { font-size: 14px; }
   .chips { display: grid; grid-template-columns: 1fr 1fr; }
   .chips a { justify-content: center; }
-  .net { grid-template-columns: minmax(0, 1fr); margin: 0 -20px; padding: 44px 20px; border-radius: 0; }
-  .net .btn { margin-top: 28px; }
-  .netText { display: contents; }
-  .netText h2 { order: 1; } .homes { order: 2; gap: 8px; } .netText .btn { order: 3; margin-top: 0; }
-  .homeType strong { font-size: 23px; }
-  .homeType b { font-size: 13px; }
 }

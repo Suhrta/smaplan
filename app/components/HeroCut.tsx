@@ -2,7 +2,7 @@ import s from './hero.module.css';
 
 // スマホから出た請求書をハサミで切るメインビジュアル。
 // 既定のスタイルが「切り終わった状態」で、動きは CSS アニメーションの開始側だけで表現する
-export function HeroCut() {
+export function HeroCut({ word = 'スマホ代、' }: { word?: string }) {
   return (
     <svg className={s.art} viewBox="0 0 900 400" aria-hidden="true" focusable="false">
       {/* スマホ側に残る請求書 */}
@@ -20,7 +20,7 @@ export function HeroCut() {
       <g className={s.bill}>
         <path d="M0 40H655V180H0l12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14L0 40Z" fill="#fff" />
         <path d="M0 180l12-14H655V180Z" fill="#e3e0da" />
-        <text x="26" y="150" className={s.word} fill="#161a21">スマホ代、</text>
+        <text x="26" y="150" className={s.word} fill="#161a21">{word}</text>
       </g>
       <text x="26" y="342" className={`${s.word} ${s.cut}`} fill="#fff">ばっさり。</text>
       {/* ハサミ */}
