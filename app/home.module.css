@@ -23,7 +23,7 @@
 .hero a:focus-visible { outline-color: #fff; }
 
 /* 家のネットのタブでは、朱色の代わりに青を使う（白い文字とのコントラスト比は約6:1） */
-.netTheme { --shu: #1d5bb8; --shu-dark: #164a96; }
+.netTheme { --shu: #1d5bb8; --shu-dark: #164a96; --shu-soft: #e8effa; }
 
 /* スマホ／家のネットの切り替えタブ */
 .tabs { display: inline-flex; gap: 4px; margin-bottom: 28px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.18); }

@@ -24,7 +24,8 @@ function Logo() {
   return (
     <Link href="/" className={s.logo}>
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-        <rect width="26" height="26" rx="5" fill="var(--shu)" />
+        {/* サイトのロゴは、家のネット（青）のページでも朱色のまま */}
+        <rect width="26" height="26" rx="5" fill="#cf3412" />
         <path d="M7 6.5l6 7 6-7M13 13.5v7M8 14h10M8 17.5h10" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       スマートプラン

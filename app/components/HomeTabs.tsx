@@ -12,8 +12,8 @@ type Tab = 'smaho' | 'net';
 // 両方の中身はHTMLに入れたまま（検索エンジン向け）、表示だけを切り替える。
 // smaplan.com/#net で家のネットのタブを直接開ける
 const TABS: Array<{ id: Tab; label: string; word: string; cta: { href: string; label: string }; sub: { href: string; label: string } }> = [
-  { id: 'smaho', label: 'スマホ', word: 'スマホ代、', cta: { href: '/smaho', label: '10問で無料診断' }, sub: { href: '#switch', label: '安くなる乗り換え先' } },
-  { id: 'net', label: '家のネット', word: 'ネット代、', cta: { href: '/kaisen', label: '10問で回線診断' }, sub: { href: '#net-features', label: 'おすすめを見る' } },
+  { id: 'smaho', label: 'スマホ', word: 'スマホ代、', cta: { href: '/smaho?start=1', label: '10問で無料診断' }, sub: { href: '#switch', label: '安くなる乗り換え先' } },
+  { id: 'net', label: '家のネット', word: 'ネット代、', cta: { href: '/kaisen?start=1', label: '10問で回線診断' }, sub: { href: '#net-features', label: 'おすすめを見る' } },
 ];
 
 export function HomeTabs({ smaho, net }: { smaho: ReactNode; net: ReactNode }) {
