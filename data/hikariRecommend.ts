@@ -249,3 +249,20 @@ export const CARRIER_PICKS: Array<{ carrier: string; pickId: string; reason: str
   { carrier: '楽天モバイル', pickId: 'gmobb_hikari', reason: '楽天ひかりは受付停止中。セット割なしで実質月額を優先', alt: '速度重視ならNURO光。楽天ひかりを待つなら、再開は2027年1月中旬の予定' },
   { carrier: 'ahamo・その他の格安SIM', pickId: 'gmobb_hikari', reason: 'セット割がない分、実質月額の安さで選ぶ', alt: '速度重視ならNURO光（使える地域が限られます）' },
 ];
+
+// /hikari の「特徴で見る」図。行ごとに当てはまる回線を、上の料金データから自動で選ぶ
+// （料金を直すと図も変わる。手で社名を書かない）
+export type HikariFeature = { id: string; label: string; note: string; icon: 'yen' | 'gift' | 'phone' | 'bolt' | 'free'; rowIds: string[] };
+
+const top3 = (type: HomeType) => sortedRows(type).filter(x => x.effective !== null).slice(0, 3).map(x => x.row.id);
+const gigabit = (speed: string) => Number(speed.match(/([\d.]+)ギガ/)?.[1] ?? 0);
+const hasSetDiscount = (row: HikariRow) => row.setDiscount !== 'なし' && !row.setDiscount.startsWith('公式で要確認');
+
+export const HIKARI_FEATURES: HikariFeature[] = [
+  { id: 'cheap_house', label: '実質月額が安い（戸建て）', note: `${EFFECTIVE_MONTHS}か月の実質月額が安い順に3社`, icon: 'yen', rowIds: top3('house') },
+  { id: 'cheap_mansion', label: '実質月額が安い（マンション）', note: `${EFFECTIVE_MONTHS}か月の実質月額が安い順に3社`, icon: 'yen', rowIds: top3('mansion') },
+  { id: 'gift', label: '申込特典を誰でももらえる', note: '乗り換えなどの条件がない特典', icon: 'gift', rowIds: HIKARI_ROWS.filter(r => r.cashbackAmount > 0).map(r => r.id) },
+  { id: 'set', label: 'スマホのセット割がある', note: '対象のスマホは下の対応図で確認', icon: 'phone', rowIds: HIKARI_ROWS.filter(hasSetDiscount).map(r => r.id) },
+  { id: 'free', label: '解約金がかからない', note: '途中解約でも違約金なし（工事費の残りは請求あり）', icon: 'free', rowIds: HIKARI_ROWS.filter(r => r.term.includes('違約金なし')).map(r => r.id) },
+  { id: 'speed', label: '速さ重視（2ギガ以上）', note: '戸建ての最大速度', icon: 'bolt', rowIds: HIKARI_ROWS.filter(r => gigabit(r.speed) >= 2).map(r => r.id) },
+];

@@ -6,6 +6,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { TrackedLink } from '../components/TrackedLink';
 import { VerifiedNote, oldestVerifiedAt } from '../components/VerifiedNote';
+import { SwitchMap } from '../components/SwitchMap';
 import { getLink, getImpression, getMobileCta, isAffiliate } from '@/data/affiliateLinks';
 
 // 全プランの料金確認が済んでいるときだけ「最新」を付ける
@@ -99,6 +100,13 @@ export default function CarriersIndexPage() {
       </p>
       <VerifiedNote verifiedAt={verifiedAt} style={{ marginTop: -8 }} />
 
+      <section style={{ marginBottom: 28 }}>
+        <h2 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: 'var(--text-main)' }}>
+          今のスマホから乗り換えるなら
+        </h2>
+        <SwitchMap pageType="carriers" />
+        <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: '8px 0 0' }}>割引前の月額です。同じ回線のまま、料金の安いブランドへ移る組み合わせです。</p>
+      </section>
       <section style={{ marginBottom: 28 }}>
         <h2 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 10px', color: 'var(--text-main)' }}>
           データ容量から最安を探す

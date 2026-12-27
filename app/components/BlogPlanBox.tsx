@@ -9,6 +9,7 @@ import {
 import { TrackedLink } from './TrackedLink';
 import { formatVerifiedAt, salesSuspendedNote } from './VerifiedNote';
 import { hasTriage } from './WifiTriage';
+import { brandColor } from '@/lib/brands';
 
 type Row = {
   id: string;
@@ -180,7 +181,10 @@ export function BlogPlanBox({
               position: 'relative', padding: '14px 14px',
               border: '1px solid var(--border)', borderRadius: 10,
             }}>
-              <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-main)' }}>{r.name}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, fontWeight: 700, color: 'var(--text-main)' }}>
+                <i aria-hidden="true" style={{ flex: 'none', width: 10, height: 10, borderRadius: 3, background: brandColor(r.name) }} />
+                {r.name}
+              </div>
               <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--accent)', margin: '2px 0' }}>{r.price}</div>
               {r.priceNote && (
                 <div style={{ fontSize: 12, lineHeight: 1.6, color: 'var(--text-sub)' }}>{r.priceNote}</div>
