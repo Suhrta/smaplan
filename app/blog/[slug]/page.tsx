@@ -1,4 +1,4 @@
-import { TrackedLink } from '../../components/TrackedLink';
+import { TrackedLink, TrackedNextLink } from '../../components/TrackedLink';
 import cmp from '../../components/blogcmp.module.css';
 import { YouTubeLite } from '../../components/YouTubeLite';
 import type { Metadata } from 'next';
@@ -253,13 +253,25 @@ function renderBlocksWithMidCta(blocks: Block[], midCtaH2Index: number, kaisen: 
             borderTop: '1px dashed var(--accent-border)',
             borderBottom: '1px dashed var(--accent-border)',
           }}>
-            <DiagnoseLink href={kaisen ? '/kaisen' : '/smaho'} slug={slug} placement="mid" style={{
-              fontSize: 14, fontWeight: 700,
-              color: 'var(--accent)',
-              textDecoration: 'none',
-            }}>
-              {hasTriage(slug) ? '直しても毎晩遅いなら、回線の見直しどき。' : `${kaisen ? 'あなたのネット回線' : 'あなたのスマホ代'}、最適ですか？`}→ <span style={{ textDecoration: 'underline' }}>無料で診断する</span>
-            </DiagnoseLink>
+            {kaisen ? (
+              // 回線の記事は、申込ボタンが並ぶ「光回線おすすめ」へ直接案内する（診断を挟まない）
+              <TrackedNextLink
+                href="/hikari"
+                event="blog_to_hikari"
+                params={{ slug, placement: 'mid' }}
+                style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent)', textDecoration: 'none' }}
+              >
+                {hasTriage(slug) ? '直しても毎晩遅いなら、回線の見直しどき。' : '回線選びで迷ったら'}→ <span style={{ textDecoration: 'underline' }}>光回線のおすすめと申込先を見る</span>
+              </TrackedNextLink>
+            ) : (
+              <DiagnoseLink href="/smaho" slug={slug} placement="mid" style={{
+                fontSize: 14, fontWeight: 700,
+                color: 'var(--accent)',
+                textDecoration: 'none',
+              }}>
+                あなたのスマホ代、最適ですか？→ <span style={{ textDecoration: 'underline' }}>無料で診断する</span>
+              </DiagnoseLink>
+            )}
           </div>
         );
         ctaInserted = true;
@@ -528,6 +540,8 @@ export default async function BlogDetailPage({
             </ul>
           </section>
         )}
+
+        <BlogPlanBox slug={slug} title={post.title} content={post.content} variant="top" />
 
         <WifiTriage slug={slug} />
 

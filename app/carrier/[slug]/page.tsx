@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import plans from '@/data/plans.json';
 import contents from '@/data/carrier-contents.json';
-import { getLink, getImpression, isAffiliate } from '@/data/affiliateLinks';
+import { getLink, getImpression, getMobileCta, isAffiliate } from '@/data/affiliateLinks';
 import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import { Breadcrumb } from '../../components/Breadcrumb';
@@ -234,8 +234,13 @@ export default async function CarrierDetailPage({
             fontSize: 15, fontWeight: 700,
           }}
         >
-          公式サイトで詳細を見る →{affiliate && '（PR）'}
+          {getMobileCta(plan.affiliate_key).note ? getMobileCta(plan.affiliate_key).label : '公式サイトで詳細を見る'} →{affiliate && '（PR）'}
         </TrackedLink>
+        {getMobileCta(plan.affiliate_key).note && (
+          <p style={{ fontSize: 11, lineHeight: 1.6, color: 'var(--text-muted)', margin: '8px 0 0' }}>
+            {getMobileCta(plan.affiliate_key).note}
+          </p>
+        )}
         {impressionSrc && (
           <img src={impressionSrc} width={1} height={1} alt="" style={{ position: 'absolute', opacity: 0, pointerEvents: 'none' }} />
         )}

@@ -6,7 +6,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { TrackedLink } from '../components/TrackedLink';
 import { VerifiedNote, oldestVerifiedAt } from '../components/VerifiedNote';
-import { getLink, getImpression, isAffiliate } from '@/data/affiliateLinks';
+import { getLink, getImpression, getMobileCta, isAffiliate } from '@/data/affiliateLinks';
 
 // 全プランの料金確認が済んでいるときだけ「最新」を付ける
 const verifiedAt = oldestVerifiedAt(plans);
@@ -207,9 +207,14 @@ export default function CarriersIndexPage() {
                         fontSize: 13, fontWeight: 700, textDecoration: 'none', color: '#fff',
                       }}
                     >
-                      公式サイトへ →{affiliate && '（PR）'}
+                      {getMobileCta(p.affiliate_key).label} →{affiliate && '（PR）'}
                     </TrackedLink>
                   </div>
+                  {getMobileCta(p.affiliate_key).note && (
+                    <p style={{ fontSize: 11, lineHeight: 1.6, color: 'var(--text-muted)', margin: '8px 0 0' }}>
+                      {getMobileCta(p.affiliate_key).note}
+                    </p>
+                  )}
                   {impressionSrc && (
                     <img src={impressionSrc} width={1} height={1} alt="" style={{ position: 'absolute', opacity: 0, pointerEvents: 'none' }} />
                   )}
