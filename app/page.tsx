@@ -17,6 +17,8 @@ import { CarrierMap, FeatureMap } from './components/HikariVisuals';
 import { SwitchMap } from './components/SwitchMap';
 import s from './home.module.css';
 
+// ブランド数（同じブランドの容量違いは1つと数える）。プラン数とは違うので、表示では両方を書く
+const BRAND_COUNT = new Set(plans.map(p => p.carrier.replace(/（.*/, ''))).size;
 const COUNT_LABEL = `スマホ${plans.length}プランとネット回線${kaisenPlans.length}サービス`;
 
 export const metadata: Metadata = {
@@ -45,7 +47,7 @@ const HOME_FAQ = [
   },
   {
     question: 'どんなプランを比較していますか？',
-    answer: `スマホはドコモ・au・ソフトバンク・楽天モバイルの各ブランドと格安SIMの${plans.length}プラン、ネット回線は光回線・ホームルーター・モバイルWiFiの${kaisenPlans.length}サービスを比較対象にしています。`,
+    answer: `スマホはドコモ・au・ソフトバンク・楽天モバイルの各ブランドと格安SIMの${BRAND_COUNT}ブランド・全${plans.length}プラン（1ブランドに複数プランあり）、ネット回線は光回線・ホームルーター・モバイルWiFiの${kaisenPlans.length}サービスを比較対象にしています。`,
   },
   {
     question: '掲載している料金はいつ時点の情報ですか？',
