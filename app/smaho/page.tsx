@@ -25,6 +25,8 @@ type Plan = {
 };
 
 const plans = plansData as Plan[];
+// ブランド数（同じブランドの容量違いは1つと数える）。プラン数（plans.length）とは違うので、表示では両方を書く
+const BRAND_COUNT = new Set(plans.map(p => p.carrier.replace(/（.*/, ''))).size;
 
 function getPlan(id: string): Plan {
   return plans.find(p => p.id === id)!;
@@ -214,7 +216,7 @@ const FAQ_ITEMS = [
   },
   {
     question: 'どのキャリアのプランが対象ですか？',
-    answer: 'ドコモ・au・ソフトバンクの大手3キャリアに加え、ahamo・LINEMO・Y!mobile・UQ mobileなどのサブブランド、IIJmio・mineo・楽天モバイルなどの格安SIMまで全20プランを比較対象としています。',
+    answer: `ドコモ・au・ソフトバンクの大手3キャリアに加え、ahamo・LINEMO・Y!mobile・UQ mobileなどのサブブランド、IIJmio・mineo・楽天モバイルなどの格安SIMまで、${BRAND_COUNT}ブランド・全${plansData.length}プラン（1ブランドに複数プランあり）を比較対象としています。`,
   },
   {
     question: '診断結果の通りに乗り換えないといけませんか？',
@@ -549,7 +551,7 @@ export default function Home() {
           example('ymobile_simple3_s', 'iijmio_5gb', '同じ5GBのまま'),
           example('ahamo_110gb', 'rakuten_saikyo', '120GBから無制限へ'),
         ]}
-        tilesTitle={`比べるのは、この${new Set(plans.map(p => p.carrier.replace(/（.*/, ''))).size}ブランド。`}
+        tilesTitle={`比べるのは、この${BRAND_COUNT}ブランド（全${plans.length}プラン）。`}
         tilesNote="各ブランドでいちばん安いプランの割引前の月額です（税込）。"
         tiles={Array.from(new Set(plans.map(p => p.carrier.replace(/（.*/, '')))).map(name => {
           const own = plans.filter(p => p.carrier.replace(/（.*/, '') === name).sort((a, b) => a.monthly_cost - b.monthly_cost);
