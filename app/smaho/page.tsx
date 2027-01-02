@@ -216,7 +216,7 @@ const FAQ_ITEMS = [
   },
   {
     question: 'どのキャリアのプランが対象ですか？',
-    answer: `ドコモ・au・ソフトバンクの大手3キャリアに加え、ahamo・LINEMO・Y!mobile・UQ mobileなどのサブブランド、IIJmio・mineo・楽天モバイルなどの格安SIMまで、${BRAND_COUNT}ブランド・全${plansData.length}プラン（1ブランドに複数プランあり）を比較対象としています。`,
+    answer: `ドコモ（ドコモ MAX・mini2）に加え、ahamo・povo・LINEMO・Y!mobile・UQ mobileなどのサブブランド、楽天モバイル、IIJmio・mineoなどの格安SIMまで、${BRAND_COUNT}ブランド・全${plansData.length}プラン（1ブランドに複数プランあり）を比較対象としています。`,
   },
   {
     question: '診断結果の通りに乗り換えないといけませんか？',
